@@ -1,0 +1,1730 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="theme-color" content="#0b1026"/>
+<meta name="description" content="Dein Hafen – ein sicherer Ort für schwierige Momente. Atmen, ankommen, Werkzeuge finden. Für junge Menschen mit Autismus."/>
+<title>Dein Hafen · Ein sicherer Ort für schwierige Momente</title>
+<style>
+/* ============================================================
+   DEIN HAFEN — Design-System
+   ============================================================ */
+:root{
+  /* Nacht / Akut */
+  --night-0:#070B1A; --night-1:#0B1026; --night-2:#141B3D;
+  --star:#F4F1E2; --moon:#F6EFD8; --sea-0:#0E2745; --sea-1:#1B4F6B;
+  --aurora-1:#3FE0C8; --aurora-2:#7A9CFF;
+  --calm:#9FE8DA;
+  /* Tag / Vorbereitung */
+  --paper:#FBF9F2; --ink:#18211F; --ink-2:#3F4E49; --mute:#6A7A74;
+  --pine:#2C4C41; --pine-deep:#1E362E; --brass:#B08F4C; --brass-soft:#E4D6AE;
+  --clay:#A9522C; --sand:#F2EBDA; --line:#D8D5C6;
+  --sky:#CFE3E8;
+  /* Shared */
+  --danger:#C0392B;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono","Cascadia Mono","Roboto Mono",Menlo,Consolas,monospace;
+  --r:18px;
+  --shadow:0 18px 40px -18px rgba(10,15,40,.45);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--night-1);font-size:17px;line-height:1.55;text-rendering:optimizeLegibility;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+input,textarea{font:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--calm);outline-offset:3px;border-radius:6px}
+body.calm *{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ============================================================
+   HERO — die Insel bei Nacht
+   ============================================================ */
+#hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;
+  background:linear-gradient(180deg,#060914 0%,#0B1026 34%,#1B2B52 62%,#274B6E 82%,#1B4F6B 100%)}
+#stars{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.scene{position:absolute;inset:0;z-index:2;pointer-events:none}
+.scene svg{width:100%;height:100%;display:block}
+.tw{animation:tw 3.4s ease-in-out infinite}
+.tw.d1{animation-delay:-1.2s}.tw.d2{animation-delay:-2.3s}.tw.d3{animation-delay:-.6s}
+@keyframes tw{0%,100%{opacity:.25}50%{opacity:1}}
+.beam{transform-origin:520px 322px;animation:beam 14s linear infinite}
+@keyframes beam{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.lamp{animation:lamp 5s ease-in-out infinite}
+@keyframes lamp{0%,100%{opacity:.85}50%{opacity:1}}
+.waveA{animation:drift 11s ease-in-out infinite}
+.waveB{animation:drift 17s ease-in-out infinite reverse}
+@keyframes drift{0%,100%{transform:translateX(0)}50%{transform:translateX(-46px)}}
+.boat{animation:bob 6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-9px) rotate(1.2deg)}}
+.cloud{animation:cloud 26s linear infinite}
+.cloud.c2{animation-duration:38s;animation-delay:-14s}
+@keyframes cloud{from{transform:translateX(-260px)}to{transform:translateX(115vw)}}
+
+.hero-inner{position:relative;z-index:5;padding:26px 22px 92px;max-width:960px;margin:0 auto;width:100%;color:var(--star)}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--brass-soft);margin:0 0 14px;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:34px;height:1.5px;background:var(--brass-soft);display:inline-block}
+h1.hero-title{font-family:var(--serif);font-weight:400;font-size:clamp(2.6rem,8vw,4.4rem);line-height:1.02;margin:0 0 18px;letter-spacing:-.015em;text-shadow:0 4px 30px rgba(0,0,0,.55)}
+h1.hero-title em{font-style:italic;color:var(--calm)}
+.hero-sub{font-size:1.12rem;max-width:34em;color:#D9DCE8;margin:0 0 30px;text-shadow:0 2px 14px rgba(0,0,0,.5)}
+
+.doors{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+@media (max-width:640px){.doors{grid-template-columns:1fr}}
+.door{position:relative;border:1.5px solid rgba(244,241,226,.35);border-radius:var(--r);padding:22px 22px 20px;text-align:left;color:var(--star);
+  background:linear-gradient(160deg,rgba(20,27,61,.82),rgba(11,16,38,.88));backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  box-shadow:var(--shadow);transition:transform .25s ease,border-color .25s ease;overflow:hidden}
+.door:hover{transform:translateY(-4px);border-color:var(--calm)}
+.door .glyph{width:52px;height:52px;margin-bottom:14px;display:block}
+.door h2{font-family:var(--serif);font-weight:400;font-size:1.55rem;margin:0 0 6px;line-height:1.1}
+.door p{margin:0;font-size:.98rem;color:#C7CCDE}
+.door .go{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--calm)}
+.door .go svg{transition:transform .2s ease}
+.door:hover .go svg{transform:translateX(5px)}
+.door.danger{border-color:rgba(255,150,120,.45)}
+.door.danger:hover{border-color:#FFB59B}
+.door.danger .go{color:#FFB59B}
+
+.scrollhint{position:absolute;z-index:6;left:50%;bottom:18px;transform:translateX(-50%);color:#B9BED4;font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:6px}
+/* Namens-Gate */
+.hello{font-family:var(--serif);font-style:italic;color:var(--calm);font-size:1.18rem;margin:-12px 0 22px;text-shadow:0 2px 14px rgba(0,0,0,.5)}
+.namegate{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 22px;padding:14px 16px;border:1px dashed rgba(159,232,218,.4);border-radius:14px;background:rgba(11,16,38,.5)}
+.namegate[hidden]{display:none}
+.namegate label{width:100%;font-size:.95rem;color:#C7CCDE}
+.namegate input{flex:1;min-width:140px;background:rgba(244,241,226,.08);border:1.5px solid rgba(159,232,218,.4);color:var(--star);border-radius:999px;padding:11px 18px}
+.namegate input::placeholder{color:#7A82A5}
+.namegate input:focus{outline:none;border-color:var(--calm)}
+.scrollhint svg{animation:hint 2.2s ease-in-out infinite}
+@keyframes hint{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(7px);opacity:1}}
+
+/* ============================================================
+   LAYOUT / VIEWS
+   ============================================================ */
+#app{position:relative;background:var(--paper)}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px 140px}
+.view{display:none}
+.view.active{display:block;animation:fadeup .5s ease}
+@keyframes fadeup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+.vhead{padding:44px 0 8px}
+.vhead .kicker{font-family:var(--mono);font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--brass);margin:0 0 10px}
+.vhead h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,5vw,2.7rem);line-height:1.05;margin:0 0 10px;letter-spacing:-.01em}
+.vhead h2 em{font-style:italic;color:var(--pine)}
+.vhead p{margin:0;color:var(--ink-2);max-width:36em}
+
+/* ============================================================
+   SOFORT — Nacht-Werkzeuge
+   ============================================================ */
+#view-sofort{background:linear-gradient(180deg,#0B1026 0%,#101736 55%,#16204a 100%);min-height:100svh;color:var(--star)}
+#view-sofort .vhead h2{color:var(--star)}
+#view-sofort .vhead h2 em{color:var(--calm)}
+#view-sofort .vhead p{color:#C7CCDE}
+#view-sofort .vhead .kicker{color:var(--calm)}
+
+.panel{background:linear-gradient(165deg,rgba(23,30,66,.9),rgba(13,18,44,.94));border:1px solid rgba(159,232,218,.22);border-radius:22px;padding:26px 22px;margin:22px 0;box-shadow:var(--shadow)}
+.panel h3{font-family:var(--serif);font-weight:400;font-size:1.5rem;margin:0 0 4px}
+.panel .sub{color:#B9BED4;margin:0 0 18px;font-size:.98rem}
+.panel .sub b{color:var(--star)}
+
+/* Atem-Orb */
+.orb-stage{display:flex;flex-direction:column;align-items:center;gap:8px;padding:8px 0 4px}
+.orb-wrap{position:relative;width:min(66vw,240px);height:min(66vw,240px);display:grid;place-items:center}
+.orb-glow{position:absolute;inset:-18%;border-radius:50%;background:radial-gradient(circle,rgba(63,224,200,.28),transparent 65%);filter:blur(4px)}
+.orb{position:relative;width:72%;height:72%;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 34% 30%,#9FE8DA 0%,#3FA9A0 38%,#173A52 100%);
+  box-shadow:0 0 60px rgba(63,224,200,.35),inset 0 0 40px rgba(255,255,255,.18);
+  transform:scale(.8);transition:transform 4s cubic-bezier(.45,0,.35,1)}
+.orb.exhale{transition-duration:6s}
+.orb span{font-family:var(--serif);font-size:1.45rem;color:#04282B;text-shadow:0 1px 0 rgba(255,255,255,.4)}
+.orb-ring{position:absolute;inset:6%;border:1px solid rgba(159,232,218,.4);border-radius:50%}
+.orb-meta{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#8FE0D2;margin-top:10px;min-height:1.4em}
+.orb-btnrow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.nbtn{border:1.5px solid rgba(159,232,218,.5);background:transparent;color:var(--star);border-radius:999px;padding:12px 26px;font-size:1rem;letter-spacing:.02em;transition:background .2s,border-color .2s}
+.nbtn:hover{background:rgba(159,232,218,.14);border-color:var(--calm)}
+.nbtn.solid{background:var(--calm);color:#062B2A;border-color:var(--calm);font-weight:600}
+.nbtn.solid:hover{background:#C4F3EA}
+.nbtn.warn{border-color:rgba(255,181,155,.6);color:#FFCDBB}
+.nbtn.warn:hover{background:rgba(255,150,120,.12)}
+
+/* Grounding 5-4-3-2-1 */
+.ground-steps{display:grid;gap:10px}
+.gstep{display:flex;align-items:center;gap:14px;border:1px solid rgba(159,232,218,.18);border-radius:14px;padding:12px 14px;background:rgba(11,16,38,.5)}
+.gstep .gnum{font-family:var(--serif);font-size:2rem;min-width:44px;text-align:center;color:var(--calm)}
+.gstep .gtxt{flex:1}
+.gstep .gtxt b{display:block;font-weight:600}
+.gstep .gtxt small{color:#B9BED4}
+.gcount{display:flex;align-items:center;gap:8px}
+.gcount button{width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(159,232,218,.5);background:transparent;color:var(--calm);font-size:1.3rem;line-height:1}
+.gcount button:hover{background:rgba(159,232,218,.15)}
+.gcount .val{font-family:var(--mono);min-width:30px;text-align:center;font-size:1.1rem}
+.gstep.done{border-color:var(--calm);background:rgba(63,224,200,.1)}
+.gstep.done .gtxt b{color:var(--calm)}
+.gprogress{height:8px;border-radius:99px;background:rgba(159,232,218,.15);overflow:hidden;margin:16px 0 4px}
+.gprogress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--aurora-1),var(--aurora-2));transition:width .4s ease;border-radius:99px}
+
+/* Körper-Reset Karten */
+.reset-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.reset{border:1px solid rgba(159,232,218,.18);border-radius:16px;padding:18px 16px;background:rgba(11,16,38,.5);text-align:left;transition:border-color .2s,transform .2s}
+.reset:hover{border-color:var(--calm);transform:translateY(-2px)}
+.reset .ric{width:44px;height:44px;margin-bottom:10px}
+.reset b{display:block;font-size:1.05rem;margin-bottom:4px}
+.reset small{color:#B9BED4;display:block;line-height:1.45}
+
+/* ============================================================
+   WERKZEUGE — Tag / Inselkarten
+   ============================================================ */
+.toolgrid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));margin-top:26px}
+.toolcard{position:relative;border:1.5px solid var(--line);border-radius:var(--r);background:#fff;padding:22px 20px 18px;text-align:left;
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.toolcard:hover{transform:translateY(-4px);box-shadow:0 20px 34px -20px rgba(20,40,35,.4);border-color:var(--brass)}
+.toolcard .tnum{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--brass)}
+.toolcard .tglyph{width:54px;height:54px}
+.toolcard h3{font-family:var(--serif);font-weight:400;font-size:1.4rem;margin:0;line-height:1.12}
+.toolcard p{margin:0;color:var(--ink-2);font-size:.95rem;flex:1}
+.toolcard .open{margin-top:8px;font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--pine);display:flex;align-items:center;gap:8px}
+.toolcard.urgent{background:#FBF0E6;border-color:#D9A583}
+.toolcard.urgent .tnum{color:var(--clay)}
+.toolcard.urgent .open{color:var(--clay)}
+.toolcard.logcard{background:var(--pine);color:#F3EFE2;border-color:var(--pine)}
+.toolcard.logcard p{color:#CFE0D8}
+.toolcard.logcard .open{color:var(--brass-soft)}
+.toolcard.logcard .tnum{color:var(--brass-soft)}
+
+/* ============================================================
+   TOOL-ROOM (Vollbild-Blatt)
+   ============================================================ */
+.room{position:fixed;inset:0;z-index:60;background:var(--paper);overflow-y:auto;overscroll-behavior:contain;display:none}
+.room.open{display:block;animation:roomin .35s ease}
+@keyframes roomin{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.room-night{background:linear-gradient(180deg,#0B1026,#16204a);color:var(--star)}
+.room-head{position:sticky;top:0;z-index:5;background:inherit;padding:14px 20px;display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line)}
+.room-night .room-head{border-color:rgba(159,232,218,.2)}
+.room-head .rh-num{font-family:var(--mono);font-size:12px;letter-spacing:.16em;color:var(--brass)}
+.room-night .room-head .rh-num{color:var(--calm)}
+.room-head h3{font-family:var(--serif);font-weight:400;font-size:1.3rem;margin:0;flex:1}
+.room-close{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:1.1rem;line-height:1}
+.room-night .room-close{background:transparent;border-color:rgba(159,232,218,.4);color:var(--star)}
+.room-body{max-width:720px;margin:0 auto;padding:26px 20px 120px}
+.sofort-box{border-left:4px solid var(--brass);background:var(--sand);border-radius:0 12px 12px 0;padding:16px 18px;margin:0 0 24px;font-size:1.05rem;line-height:1.5}
+.sofort-box .tag{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--brass);margin-bottom:6px}
+.room h4{font-family:var(--mono);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);font-weight:400;margin:30px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.room-night h4{color:#8FE0D2;border-color:rgba(159,232,218,.2)}
+.tool-list{list-style:none;margin:0;padding:0}
+.tool-list li{padding:14px 0;border-bottom:1px dotted var(--line)}
+.tool-list li:last-child{border-bottom:0}
+.tool-list b.t{display:block;font-size:1.04rem}
+.tool-list .pill{font-style:normal;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:#1C3A31;background:#D6E0D2;border-radius:99px;padding:2px 9px;margin-left:8px;vertical-align:2px;white-space:nowrap}
+.tool-list .d{display:block;color:var(--ink-2);margin-top:4px;font-size:.96rem;line-height:1.5}
+.room-night .tool-list .d{color:#C7CCDE}
+.say-list{list-style:none;margin:0;padding:0}
+.say-list li{font-family:var(--serif);font-style:italic;font-size:1.1rem;border-left:3px solid var(--brass);padding:8px 0 8px 16px;margin-bottom:10px;background:linear-gradient(90deg,var(--sand),transparent);border-radius:0 10px 10px 0}
+.routegrid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.route-btn{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:14px;text-align:left;font-size:.95rem;line-height:1.35;transition:border-color .2s,background .2s}
+.route-btn:hover{border-color:var(--pine);background:#F1F3EC}
+.route-btn b{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--brass);font-weight:400;margin-bottom:3px}
+.num-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.numcard{display:block;text-decoration:none;border:1.5px solid #D9A583;border-radius:14px;padding:18px;background:#FDF3EC;transition:transform .2s,box-shadow .2s}
+.numcard:hover{transform:translateY(-3px);box-shadow:0 14px 26px -16px rgba(120,50,20,.5)}
+.numcard .n{font-family:var(--mono);font-size:2.3rem;color:var(--clay);display:block;letter-spacing:-.02em}
+.numcard .w{font-weight:700;display:block;margin:4px 0 2px}
+.numcard .x{font-size:.88rem;color:var(--ink-2);display:block;line-height:1.4}
+
+/* ============================================================
+   WIDGETS (in Räumen)
+   ============================================================ */
+.widget{border:1.5px solid var(--line);border-radius:14px;padding:18px;margin:14px 0;background:#fff}
+.room-night .widget{background:rgba(11,16,38,.55);border-color:rgba(159,232,218,.2)}
+.widget h5{margin:0 0 12px;font-size:1.02rem;font-weight:600}
+.wbtn{border:1.5px solid var(--pine);color:var(--pine);background:transparent;border-radius:999px;padding:9px 20px;font-size:.94rem}
+.wbtn:hover{background:var(--pine);color:#fff}
+.wbtn.solid{background:var(--pine);color:#fff}
+.wbtn.solid:hover{background:var(--pine-deep)}
+.wbtn.small{padding:6px 14px;font-size:.86rem}
+.wbtn.clay{border-color:var(--clay);color:var(--clay)}
+.wbtn.clay:hover{background:var(--clay);color:#fff}
+.wrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.winput{flex:1;min-width:150px;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink)}
+.winput:focus{border-color:var(--pine);outline:none}
+.chk{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px dotted var(--line)}
+.chk:last-child{border-bottom:0}
+.chk input{width:22px;height:22px;accent-color:var(--pine);margin-top:2px;flex:none}
+.chk label{line-height:1.4}
+.chk.done label{color:var(--mute);text-decoration:line-through}
+.bar{height:10px;border-radius:99px;background:#ECE9DC;overflow:hidden;margin:10px 0 2px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pine),var(--calm));transition:width .35s ease;border-radius:99px}
+
+/* Timer */
+.timerwrap{display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px 0}
+.timersvg{width:min(58vw,190px);height:auto}
+.ttrack{fill:none;stroke:#E7E3D2;stroke-width:9}
+.room-night .ttrack{stroke:rgba(159,232,218,.18)}
+.tprog{fill:none;stroke:var(--pine);stroke-width:9;stroke-linecap:round;transform:rotate(-90deg);transform-origin:center;transition:stroke-dashoffset .3s linear}
+.room-night .tprog{stroke:var(--calm)}
+.ttime{font-family:var(--serif);font-size:2rem;fill:var(--ink)}
+.room-night .ttime{fill:var(--star)}
+
+/* Zettel ziehen */
+.zettel-stage{position:relative;border:1.5px dashed var(--brass);border-radius:12px;padding:18px;text-align:center;background:var(--sand);min-height:110px;display:grid;place-items:center;margin:12px 0}
+.zettel-stage .zresult{font-family:var(--serif);font-size:1.4rem;min-height:2.4rem;transition:transform .1s}
+.zettel-stage .zresult.rolling{animation:zshake .09s linear infinite}
+@keyframes zshake{0%{transform:translateX(-3px) rotate(-1deg)}50%{transform:translateX(3px) rotate(1deg)}100%{transform:translateX(-2px)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:6px 8px 6px 14px;font-size:.92rem}
+.chip button{border:0;background:#EFECE0;border-radius:50%;width:22px;height:22px;font-size:.8rem;line-height:1}
+
+/* Stufenleiter */
+.ladder{display:grid;gap:10px;margin:12px 0}
+.rung{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
+.rung .rnum{font-family:var(--mono);font-size:11px;color:var(--brass);letter-spacing:.1em;min-width:26px}
+.rung .rtxt{flex:1}
+.rung.done .rtxt{color:var(--mute);text-decoration:line-through}
+.rung.done{border-color:#BFD4C4;background:#F2F7F0}
+.rung button{width:36px;height:36px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-size:1rem}
+.rung button:hover{border-color:var(--pine)}
+.rung.done button{border-color:#BFD4C4}
+
+/* Satz-Karten (Flip) */
+.flipgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.flip{perspective:900px;height:150px}
+.flip-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.4,.1,.3,1)}
+.flip.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;display:grid;place-items:center;padding:18px;text-align:center;font-size:.98rem;line-height:1.45}
+.flip-front{background:var(--pine);color:#F3EFE2;font-family:var(--serif);font-size:1.12rem}
+.flip-back{background:#fff;border:1.5px solid var(--brass);color:var(--ink-2);transform:rotateY(180deg);font-size:.9rem}
+
+/* Logbuch */
+.logform{display:grid;gap:14px}
+.slider-row{display:grid;gap:8px}
+.slider-row input[type=range]{width:100%;accent-color:var(--pine);height:34px}
+.slider-val{font-family:var(--serif);font-size:1.5rem;color:var(--pine)}
+.logentries{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}
+.logentries li{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 14px;font-size:.92rem}
+.logentries .ld{font-family:var(--mono);font-size:11px;color:var(--mute);min-width:76px}
+.logentries .lv{font-family:var(--mono);font-weight:700;color:var(--pine);min-width:34px;text-align:right}
+.logentries .lbar{flex:1;height:8px;border-radius:99px;background:#ECE9DC;overflow:hidden}
+.logentries .lbar i{display:block;height:100%;background:linear-gradient(90deg,var(--brass-soft),var(--clay));border-radius:99px}
+#spark{width:100%;height:90px;background:#fff;border:1px solid var(--line);border-radius:12px;margin-top:14px}
+
+/* ============================================================
+   SOS
+   ============================================================ */
+#view-sos{background:linear-gradient(180deg,#2A130C,#4A2415);min-height:100svh;color:#FBEFE4}
+#view-sos .vhead h2{color:#FFF3E8}
+#view-sos .vhead h2 em{color:#FFC9A8}
+#view-sos .vhead p{color:#E8CBB6}
+#view-sos .vhead .kicker{color:#FFC9A8}
+.soscard{background:rgba(255,240,225,.07);border:1px solid rgba(255,201,168,.35);border-radius:18px;padding:20px;margin:18px 0}
+.soscard h3{font-family:var(--serif);font-weight:400;font-size:1.35rem;margin:0 0 8px;color:#FFF3E8}
+.soscard p{color:#E8CBB6;margin:0 0 10px}
+.sos-tel{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.sos-tel a{display:block;text-decoration:none;background:#FBEFE4;color:#5A2E18;border-radius:16px;padding:18px;text-align:center;transition:transform .2s}
+.sos-tel a:hover{transform:translateY(-3px)}
+.sos-tel .n{font-family:var(--mono);font-size:2.4rem;display:block;letter-spacing:-.02em}
+.sos-tel .w{font-weight:700;display:block;margin-top:2px}
+.sos-tel .x{font-size:.85rem;display:block;color:#7A5A44;margin-top:4px;line-height:1.4}
+
+/* ============================================================
+   KARTE (bildschirmgross)
+   ============================================================ */
+#view-karte{background:var(--sand);min-height:100svh}
+.card-full{background:#FFFDF7;border:2.5px solid var(--brass);border-radius:24px;padding:clamp(26px,5vw,60px);box-shadow:var(--shadow);font-family:var(--serif);font-size:clamp(1.35rem,4.6vw,2.3rem);line-height:1.5;white-space:pre-wrap;color:var(--ink);margin-top:26px}
+.card-full.empty{color:var(--mute);font-style:italic}
+@media (max-width:400px){#tabbar button{min-width:56px;padding:8px 8px;font-size:.62rem}}
+
+/* ============================================================
+   TABBAR
+   ============================================================ */
+#tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:50;
+  display:flex;gap:4px;background:rgba(13,18,40,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid rgba(159,232,218,.25);border-radius:999px;padding:6px;box-shadow:0 16px 40px -12px rgba(0,0,0,.6)}
+#tabbar button{display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:transparent;color:#9AA2C0;
+  border-radius:999px;padding:9px 16px;font-size:.7rem;letter-spacing:.04em;transition:background .2s,color .2s;min-width:74px}
+#tabbar button svg{width:21px;height:21px}
+#tabbar button.on{background:var(--calm);color:#062B2A;font-weight:600}
+@media (max-width:420px){#tabbar button{min-width:64px;padding:8px 10px;font-size:.66rem}}
+
+/* Anker / Toast */
+#anchorHud{position:fixed;top:calc(12px + env(safe-area-inset-top));right:14px;z-index:55;display:flex;align-items:center;gap:7px;
+  background:rgba(13,18,40,.85);border:1px solid rgba(228,214,174,.4);color:var(--brass-soft);border-radius:999px;padding:7px 15px;
+  font-family:var(--mono);font-size:.85rem;backdrop-filter:blur(8px)}
+#toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);z-index:70;
+  background:var(--pine);color:#F3EFE2;border-radius:999px;padding:11px 22px;font-size:.95rem;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;box-shadow:var(--shadow)}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+.foot{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:.85rem;color:var(--mute)}
+#view-sofort .foot,#view-sos .foot{border-color:rgba(244,241,226,.2);color:#9AA2C0}
+.foot p{margin:0 0 6px}
+
+/* Print: nur Taschenkarte */
+@media print{
+  body *{visibility:hidden}
+  #printcard,#printcard *{visibility:visible}
+  #printcard{position:absolute;left:0;top:0;width:100%;border:2px solid #000;padding:30px;font-size:12pt}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= HERO ================= -->
+<header id="hero">
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="scene" aria-hidden="true">
+    <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="seaG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#1B4F6B"/><stop offset="1" stop-color="#0E2745"/>
+        </linearGradient>
+        <radialGradient id="moonG" cx=".5" cy=".5" r=".5">
+          <stop offset="0" stop-color="#F6EFD8"/><stop offset=".65" stop-color="#F0E5C4"/><stop offset="1" stop-color="rgba(240,229,196,0)"/>
+        </radialGradient>
+        <linearGradient id="beamG" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="rgba(255,244,200,.55)"/><stop offset="1" stop-color="rgba(255,244,200,0)"/>
+        </linearGradient>
+      </defs>
+      <circle cx="980" cy="140" r="120" fill="url(#moonG)"/>
+      <circle cx="980" cy="140" r="52" fill="#F6EFD8"/>
+      <circle cx="962" cy="128" r="9" fill="#E4D6AE" opacity=".7"/>
+      <circle cx="995" cy="152" r="6" fill="#E4D6AE" opacity=".6"/>
+      <circle cx="986" cy="120" r="4" fill="#E4D6AE" opacity=".5"/>
+      <!-- Wolken -->
+      <g class="cloud" opacity=".35" fill="#2A3566">
+        <ellipse cx="180" cy="120" rx="90" ry="22"/><ellipse cx="240" cy="108" rx="70" ry="18"/><ellipse cx="130" cy="110" rx="55" ry="15"/>
+      </g>
+      <g class="cloud c2" opacity=".25" fill="#2A3566">
+        <ellipse cx="480" cy="200" rx="100" ry="20"/><ellipse cx="545" cy="188" rx="66" ry="15"/>
+      </g>
+      <!-- Meer -->
+      <rect x="0" y="560" width="1200" height="240" fill="url(#seaG)"/>
+      <g class="waveA" fill="none" stroke="#3FE0C8" stroke-opacity=".35" stroke-width="2.5">
+        <path d="M-60 590 Q 0 575 60 590 T 180 590 T 300 590 T 420 590 T 540 590 T 660 590 T 780 590 T 900 590 T 1020 590 T 1140 590 T 1260 590"/>
+      </g>
+      <g class="waveB" fill="none" stroke="#7A9CFF" stroke-opacity=".25" stroke-width="3">
+        <path d="M-60 640 Q 0 620 60 640 T 180 640 T 300 640 T 420 640 T 540 640 T 660 640 T 780 640 T 900 640 T 1020 640 T 1140 640 T 1260 640"/>
+      </g>
+      <!-- Insel -->
+      <path d="M300 565 Q 420 470 560 505 Q 640 470 730 530 Q 790 560 830 565 Z" fill="#0C1B2E"/>
+      <path d="M300 565 L830 565 L830 585 L300 585 Z" fill="#0A1626"/>
+      <!-- Leuchtturm -->
+      <g>
+        <polygon points="495,505 545,505 537,330 503,330" fill="#E7E2D2"/>
+        <polygon points="497,468 543,468 541,448 499,448" fill="#B0483A"/>
+        <polygon points="500,418 540,418 539,400 501,400" fill="#B0483A"/>
+        <rect x="497" y="505" width="46" height="10" fill="#20344A"/>
+        <rect x="501" y="310" width="38" height="22" rx="3" fill="#20344A"/>
+        <rect class="lamp" x="509" y="314" width="22" height="14" rx="2" fill="#FFE9A8"/>
+        <polygon points="501,310 539,310 520,288" fill="#B0483A"/>
+        <circle cx="520" cy="283" r="4" fill="#FFE9A8"/>
+        <polygon class="beam" points="520,320 900,268 900,372" fill="url(#beamG)" opacity=".8"/>
+      </g>
+      <!-- Häuschen -->
+      <g>
+        <rect x="600" y="505" width="56" height="42" fill="#233C52"/>
+        <polygon points="594,505 662,505 628,478" fill="#31556F"/>
+        <rect class="lamp" x="618" y="520" width="16" height="18" fill="#FFD98A"/>
+      </g>
+      <!-- Boot -->
+      <g class="boat">
+        <path d="M150 640 Q 200 668 250 640 L 240 662 Q 200 678 160 662 Z" fill="#3A2C22"/>
+        <line x1="200" y1="640" x2="200" y2="586" stroke="#5A4632" stroke-width="4"/>
+        <path d="M200 590 L 200 634 L 238 634 Q 224 604 200 590" fill="#E4D6AE"/>
+        <circle cx="200" cy="584" r="4" fill="#FFE9A8"/>
+      </g>
+      <!-- Leuchtkäfer -->
+      <g fill="#D6F7C9">
+        <circle class="tw" cx="420" cy="540" r="2.4"/>
+        <circle class="tw d1" cx="700" cy="548" r="2"/>
+        <circle class="tw d2" cx="760" cy="522" r="2.6"/>
+        <circle class="tw d3" cx="560" cy="555" r="1.8"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="hero-inner">
+    <p class="eyebrow">Ein Ort, der auf dich wartet</p>
+    <h1 class="hero-title">Dein Hafen.<br/><em>Ankommen. Atmen. Weiter.</em></h1>
+    <p class="hero-sub">Egal, was gerade tobt – hier bist du sicher. Wähl den Eingang, der zu dir passt. Du musst nichts erklären, nichts leisten, niemandem etwas beweisen.</p>
+    <p class="hello" id="helloLine" hidden></p>
+    <div class="namegate" id="nameGate" hidden>
+      <label for="nameInput">Wie dürfen wir dich nennen? <span style="color:#7A82A5">(optional – wird nur auf diesem Gerät gespeichert, du kannst auch einfach weitermachen)</span></label>
+      <input id="nameInput" maxlength="30" placeholder="Dein Name oder dein Lieblingswort" autocomplete="off">
+      <button class="nbtn solid" id="nameSave" type="button">Los geht's</button>
+      <button class="nbtn" id="nameSkip" type="button">Überspringen</button>
+    </div>
+    <div class="doors">
+      <button class="door" id="doorNow" type="button">
+        <svg class="glyph" viewBox="0 0 52 52" fill="none" aria-hidden="true">
+          <circle cx="26" cy="26" r="17" stroke="#9FE8DA" stroke-width="2.5"/>
+          <path d="M26 15 Q31 22 26 26 Q21 30 26 37" stroke="#9FE8DA" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          <circle cx="26" cy="26" r="23" stroke="#9FE8DA" stroke-opacity=".35" stroke-width="1.5" stroke-dasharray="3 6"/>
+        </svg>
+        <h2>Es ist gerade schwierig</h2>
+        <p>Alles zu viel, Angst, Kopf voll. Hier wird es leise – mit Atem-Orb, Grounding-Spiel und kleinen Körper-Tricks.</p>
+        <span class="go">Rein ins Ruhige
+          <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M1 6h13M10 1l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </button>
+      <button class="door" id="doorPrep" type="button">
+        <svg class="glyph" viewBox="0 0 52 52" fill="none" aria-hidden="true">
+          <path d="M26 6l15 8.5v17L26 40l-15-8.5v-17L26 6z" stroke="#E4D6AE" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M26 6v17m0 0L11 14.5M26 23l15-8.5" stroke="#E4D6AE" stroke-width="2"/>
+          <circle cx="26" cy="23" r="3" fill="#E4D6AE"/>
+        </svg>
+        <h2>Ich bereite mich vor</h2>
+        <p>Prüfung, Auftritt, Menschenmenge, grosse Arbeit. Sieben Inseln mit Werkzeugen – plus Logbuch, Stufenleiter und Spielen.</p>
+        <span class="go">Zu den Werkzeugen
+          <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M1 6h13M10 1l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </button>
+    </div>
+  </div>
+  <div class="scrollhint" aria-hidden="true">
+    <span>Mehr</span>
+    <svg width="14" height="9" viewBox="0 0 14 9" fill="none"><path d="M1 1l6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </div>
+</header>
+
+<div id="app">
+  <div class="wrap">
+
+    <!-- ============ VIEW: START ============ -->
+    <section class="view" id="view-start">
+      <div class="vhead">
+        <p class="kicker">Willkommen an Bord</p>
+        <h2>Was ist <em>Dein Hafen?</em></h2>
+        <p>Ein Werkzeugkasten, der sich wie ein Rückzugsort anfühlt. Kein Konto, kein Tracking – alles bleibt auf deinem Gerät. Du kannst jederzeit einfach weggehen; der Hafen ist da, wenn du zurückkommst.</p>
+      </div>
+      <ul class="tool-list" style="margin-top:22px">
+        <li><b class="t">Zwei Eingänge</b><span class="d">Der <b>Nacht-Eingang</b> ist für akute Momente: wenig Text, grosse Knöpfe, beruhigende Bewegung. Der <b>Tag-Eingang</b> ist für die Vorbereitung: sieben Werkzeug-Inseln.</span></li>
+        <li><b class="t">Spiel-Element: Anker ⚓</b><span class="d">Für jede Atemrunde, jedes fertige Grounding-Spiel und jeden Logbuch-Eintrag legst du einen Anker. Nicht für Leistung – nur als Spur, dass du da warst und es geschafft hast.</span></li>
+        <li><b class="t">Was hier hilft – und was nicht</b><span class="d">Hier gibt es kein «Reiss dich zusammen». Es gibt kleine, konkrete Schritte und Sätze, die du aussprechen darfst.</span></li>
+      </ul>
+      <div class="widget" style="margin-top:26px">
+        <h5>Dein Name <span style="font-weight:400;font-size:.85rem;color:var(--mute)">(optional)</span></h5>
+        <p style="margin:0 0 10px;font-size:.93rem;color:var(--ink-2)">Mit einem Namen wird der Hafen persönlicher – der Atem-Orb, die Spiele und die Anker sprechen dich dann direkt an. Gespeichert wird nur auf diesem Gerät.</p>
+        <div class="wrow">
+          <input id="startName" class="winput" maxlength="30" placeholder="Wie dürfen wir dich nennen?" autocomplete="off">
+          <button class="wbtn" id="startNameSave" type="button">Speichern</button>
+          <button class="wbtn clay" id="startNameRemove" type="button">Entfernen</button>
+        </div>
+      </div>
+      <div class="widget" style="margin-top:26px">
+        <h5>Meine Daten · sichern & mitnehmen</h5>
+        <p style="margin:0 0 10px;font-size:.93rem;color:var(--ink-2)">Alles wird automatisch auf diesem Gerät gespeichert – aber Browserdaten können beim Aufräumen gelöscht werden. Mit einer Sicherungsdatei gehören deine Einträge dir: herunterladen, irgendwo ablegen (Dokumente, Cloud, USB-Stick) und bei Bedarf wieder einlesen. Die Datei enthält deine persönlichen Einträge – verwahre sie wie ein Tagebuch.</p>
+        <div class="wrow">
+          <button class="wbtn solid" id="exportBtn" type="button">Sicherungsdatei herunterladen</button>
+          <button class="wbtn" id="importBtn" type="button">Sicherung einlesen</button>
+          <button class="wbtn clay" id="wipeBtn" type="button">Alles löschen</button>
+        </div>
+        <p style="margin:14px 0 8px;font-size:.93rem;color:var(--ink-2)"><b>Automatisch, ohne dran zu denken:</b> Einmalig eine Datei wählen (z. B. in OneDrive oder Dokumente) – danach schreibt der Hafen bei jeder Änderung selbständig weiter. Funktioniert in Chrome und Edge am PC; auf dem iPhone bitte die manuelle Sicherung oben nutzen.</p>
+        <div class="wrow">
+          <button class="wbtn" id="autoBtn" type="button">Automatische Sicherung einrichten</button>
+          <button class="wbtn clay" id="autoOffBtn" type="button" hidden>Aufheben</button>
+        </div>
+        <p id="autoInfo" style="font-size:.85rem;color:var(--mute);margin:10px 0 0;cursor:pointer"></p>
+        <input type="file" id="importFile" accept="application/json,.json" hidden>
+        <p id="dataInfo" style="font-size:.85rem;color:var(--mute);margin:10px 0 0"></p>
+      </div>
+      <div class="widget" style="margin-top:26px">
+        <h5>Deine Karte für den Notfall</h5>
+        <p style="margin:0 0 10px;font-size:.93rem;color:var(--ink-2)">Wenn du nicht reden kannst: Schreib hier, was wichtig ist – und zeig es jemandem. Am einfachsten über die Registerkarte «Karte» unten: ein Tipp, und der Text erscheint bildschirmgross zum Herüberreichen.</p>
+        <textarea id="cardText" class="winput" rows="9" style="width:100%;font-size:1.02rem;line-height:1.55" placeholder="z. B. Ich habe eine Autismus-Diagnose. Wenn ich so bin: ruhig bleiben, nicht berühren, kurze Sätze. Ich brauche 10 Minuten allein."></textarea>
+        <div class="wrow" style="margin-top:10px">
+          <button class="wbtn" id="cardTpl" type="button">Ausführliche Vorlage einfügen</button>
+          <button class="wbtn solid" id="cardSave" type="button">Speichern</button>
+          <button class="wbtn clay" id="cardPrint" type="button">Karte drucken</button>
+        </div>
+      </div>
+      <footer class="foot">
+        <p>Dein Hafen funktioniert komplett offline. Die Anwendung ersetzt keine Behandlung – sie ist der Ort davor, danach und dazwischen.</p>
+        <p>Inhaltlich angelehnt an das Dossier «Das Können ist da. Der Weg dorthin fehlt noch.» und den Werkzeugkasten-Prototyp.</p>
+      </footer>
+    </section>
+
+    <!-- ============ VIEW: SOFORT ============ -->
+    <section class="view" id="view-sofort">
+      <div class="vhead">
+        <p class="kicker">Nacht-Eingang · Sofort-Hilfe</p>
+        <h2>Hier ist es <em>leise.</em></h2>
+        <p>Du musst nicht verstehen, was los ist. Fang mit dem Atem-Orb an – oder wähl das, was sich am ehesten richtig anfühlt.</p>
+      </div>
+
+      <!-- Atem -->
+      <div class="panel">
+        <h3>Der Atem-Orb</h3>
+        <p class="sub"><b>4 Sekunden ein</b> – <b>6 Sekunden aus</b>. Folge dem Licht. Sechs Runden sind ein ganzer Anker ⚓</p>
+        <div class="orb-stage">
+          <div class="orb-wrap">
+            <div class="orb-glow"></div>
+            <div class="orb-ring"></div>
+            <div class="orb" id="orb"><span id="orbWord">Bereit?</span></div>
+          </div>
+          <p class="orb-meta" id="orbMeta">Tippe auf Start, wenn du soweit bist.</p>
+          <div class="orb-btnrow">
+            <button class="nbtn solid" id="orbStart" type="button">Start</button>
+            <button class="nbtn" id="orbStop" type="button">Stopp</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grounding -->
+      <div class="panel">
+        <h3>Landung 5·4·3·2·1</h3>
+        <p class="sub">Ein Spiel, das dich hierher holt: Zähl echte Dinge um dich herum. Jedes gefundene Ding ist ein Schritt aus dem Sturm.</p>
+        <div class="gprogress" aria-hidden="true"><i id="groundBar"></i></div>
+        <div class="ground-steps" id="groundSteps"></div>
+        <p class="orb-meta" id="groundMeta" style="text-align:center;margin-top:14px"></p>
+      </div>
+
+      <!-- Körper-Reset -->
+      <div class="panel">
+        <h3>Körper-Reset</h3>
+        <p class="sub">Der Kopf redet viel. Der Körper versteht diese vier Sprachen sofort.</p>
+        <div class="reset-grid">
+          <button class="reset" id="resetWater" type="button">
+            <svg class="ric" viewBox="0 0 44 44" fill="none"><path d="M22 5C22 5 9 20 9 28a13 13 0 0026 0C35 20 22 5 22 5z" stroke="#9FE8DA" stroke-width="2.5" stroke-linejoin="round"/><path d="M16 29a6.5 6.5 0 006 6" stroke="#9FE8DA" stroke-width="2.5" stroke-linecap="round"/></svg>
+            <b>Kaltes Wasser</b>
+            <small>Handgelenke oder Gesicht unter kaltes Wasser. 30 Sekunden. Das Nervensystem hört auf Alarm zu schlagen.</small>
+          </button>
+          <button class="reset" id="resetPress" type="button">
+            <svg class="ric" viewBox="0 0 44 44" fill="none"><path d="M11 24l8-6M33 24l-8-6" stroke="#9FE8DA" stroke-width="2.5" stroke-linecap="round"/><path d="M11 24v6a4 4 0 004 4h3v-8l-7-2zM33 24v6a4 4 0 01-4 4h-3v-8l7-2z" stroke="#9FE8DA" stroke-width="2.5" stroke-linejoin="round"/></svg>
+            <b>Druck geben</b>
+            <small>Handflächen fest aufeinander drücken, 10 Sekunden halten. 3×. Druck gibt dem Körper Halt.</small>
+          </button>
+          <button class="reset" id="resetLeave" type="button">
+            <svg class="ric" viewBox="0 0 44 44" fill="none"><rect x="10" y="7" width="24" height="30" rx="2" stroke="#9FE8DA" stroke-width="2.5"/><circle cx="28" cy="23" r="2" fill="#9FE8DA"/><path d="M22 23h-7m0 0l3-3m-3 3l3 3" stroke="#9FE8DA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <b>Ort wechseln</b>
+            <small>Raus aus dem Raum. WC, Treppenhaus, vor die Tür. Du musst niemandem erklären, wohin.</small>
+          </button>
+          <button class="reset" id="resetStim" type="button">
+            <svg class="ric" viewBox="0 0 44 44" fill="none"><path d="M8 22h6l3-8 5 16 4-12 3 4h7" stroke="#9FE8DA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <b>Stimmen erlaubt</b>
+            <small>Wippen, wackeln, ein Ding in der Tasche drehen. Das ist kein Fehler – es ist Regulation. Du musst es niemandem erklären.</small>
+          </button>
+        </div>
+        <p class="orb-meta" id="resetMeta" style="margin-top:14px;min-height:1.2em"></p>
+      </div>
+
+      <!-- Not reden -->
+      <div class="panel">
+        <h3>Ich kann gerade nicht sprechen</h3>
+        <p class="sub">Dann musst du auch das nicht. Zeig deine Karte – oder starte direkt den Notfall-Knopf.</p>
+        <div class="orb-btnrow" style="justify-content:flex-start">
+          <button class="nbtn" id="showCardBtn" type="button">Meine Karte zeigen</button>
+          <button class="nbtn warn" data-view="view-sos" type="button">Hilfe jetzt · 143 / 147 / 144</button>
+        </div>
+      </div>
+
+      <footer class="foot">
+        <p>Wenn nach 20 Minuten nichts besser ist: Der Tag ist voll. Nach Hause gehen ist keine Niederlage, sondern die richtige Antwort.</p>
+      </footer>
+    </section>
+
+    <!-- ============ VIEW: WERKZEUGE ============ -->
+    <section class="view" id="view-werkzeuge">
+      <div class="vhead">
+        <p class="kicker">Tag-Eingang · Vorbereitung</p>
+        <h2>Die sieben <em>Inseln</em></h2>
+        <p>Jede Insel gehört zu einer Situation. Du musst nicht alles lesen – öffne eine Insel und nimm dir nur das erste Werkzeug. Der Rest wartet.</p>
+      </div>
+      <div class="toolgrid" id="toolgrid"></div>
+      <footer class="foot">
+        <p>Erinnerung: Der Hebel ist nicht mehr Willenskraft, sondern Passung – weniger Last, mehr Zeit, klarere Abläufe.</p>
+      </footer>
+    </section>
+
+    <!-- ============ VIEW: SOS ============ -->
+    <section class="view" id="view-sos">
+      <div class="vhead">
+        <p class="kicker">Notfall · Rote Linie</p>
+        <h2>Es ist <em>dringend.</em></h2>
+        <p id="sosIntro">Du musst das nicht allein aushalten. Auch dann nicht, wenn du findest, es sei «nicht schlimm genug». Die Gespräche sind vertraulich.</p>
+      </div>
+      <div class="sos-tel">
+        <a href="tel:144"><span class="n">144</span><span class="w">Sanitätsnotruf</span><span class="x">Wenn es lebensgefährlich ist – sofort.</span></a>
+        <a href="tel:143"><span class="n">143</span><span class="w">Dargebotene Hand</span><span class="x">Rund um die Uhr, anonym. Auch Chat und Mail.</span></a>
+        <a href="tel:147"><span class="n">147</span><span class="w">Pro Juventute</span><span class="x">Für junge Menschen, rund um die Uhr, kostenlos.</span></a>
+      </div>
+      <div class="soscard">
+        <h3>Was du am Telefon sagen kannst</h3>
+        <ul class="say-list" style="margin-top:6px">
+          <li>«Ich bin allein und es geht mir gerade sehr schlecht.»</li>
+          <li>«Ich habe Gedanken, die mir Angst machen.»</li>
+          <li>«Ich brauche jemanden, der mit mir spricht.»</li>
+        </ul>
+      </div>
+      <div class="soscard">
+        <h3>Jetzt – bis das Gespräch da ist</h3>
+        <ul class="tool-list">
+          <li><b class="t">Nichts Grosses entscheiden</b><span class="d">Studium abbrechen, kündigen, Schluss machen: alles frühestens morgen. Heute ist der Kopf nicht die richtige Instanz.</span></li>
+          <li><b class="t">Jemanden holen</b><span class="d">Eine Person anrufen: «Kannst du kurz kommen oder am Telefon bleiben?» – auch nachts. Du musst nicht erklären, warum.</span></li>
+          <li><b class="t">Weg von Mitteln und Orten</b><span class="d">Wenn Gedanken Richtung Selbstverletzung gehen: aus dem Zimmer, weglassen, was wehtut, jemanden hinsetzen lassen.</span></li>
+          <li><b class="t">Den Körper beschäftigen</b><span class="d">Kalte Dusche, laute Musik, barfuss auf den Boden, Decke ganz fest um dich. Alles, was die Minuten trägt.</span></li>
+        </ul>
+      </div>
+      <div class="soscard">
+        <h3>Warnzeichen, die ernst gemeint sind</h3>
+        <p style="margin-bottom:10px">Diese Zeichen heissen: Last senken, sofort – nicht nach der nächsten Prüfung.</p>
+        <ul class="tool-list">
+          <li><b class="t">Chronische Erschöpfung</b><span class="d">«Löcher» im Gelernten, Fähigkeiten, die plötzlich weg sind.</span></li>
+          <li><b class="t">Reiztoleranz sinkt</b><span class="d">Lärm, Licht, Nähe werden unerträglich.</span></li>
+          <li><b class="t">Rückzug & Sprachlosigkeit</b><span class="d">Verlust von Interesse an den eigenen Themen.</span></li>
+          <li><b class="t">Gedanken, die um Sterben kreisen</b><span class="d">Dann gilt: anrufen. 143. Es ist richtig und erlaubt.</span></li>
+        </ul>
+      </div>
+      <footer class="foot">
+        <p>Schreib danach auf, wen du angerufen hast und was geholfen hat. Das ist die Karte für das nächste Mal.</p>
+      </footer>
+    </section>
+
+    <!-- ============ VIEW: KARTE ============ -->
+    <section class="view" id="view-karte">
+      <div class="vhead">
+        <p class="kicker">Kommunikation · zeig das hier</p>
+        <h2>Deine Karte, <em>bildschirmgross.</em></h2>
+        <p>Reiche das Handy deinem Gegenüber. Der Text ist gross genug zum Lesen – kein Erklären nötig. Ändern kannst du ihn jederzeit unter Start.</p>
+      </div>
+      <div class="card-full" id="cardFull"></div>
+      <div class="wrow" style="margin:20px 0 0">
+        <button class="wbtn" data-view="view-start" type="button">Text ändern (unter Start)</button>
+        <button class="wbtn" id="cardPrint2" type="button">Karte drucken</button>
+      </div>
+      <footer class="foot">
+        <p>Die Karte bleibt auf deinem Gerät. Sie gehört dir – wie deine Stimme, wenn Worte gerade nicht gehen.</p>
+      </footer>
+    </section>
+
+  </div>
+</div>
+
+<!-- ================= TOOL-ROOMS (per JS gerendert) ================= -->
+<div id="rooms"></div>
+
+<!-- ================= HUD ================= -->
+<div id="anchorHud" title="Deine Anker – Spuren, dass du es geschafft hast">
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5v11m0 0a4.5 4.5 0 004.5-4.5H14a6 6 0 01-6 6 6 6 0 01-6-6h1.5A4.5 4.5 0 008 12.5zM6 3.5h4" stroke="#E4D6AE" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <span id="anchorCount">0</span> Anker
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<!-- Print-Karte -->
+<div id="printcard" style="display:none"></div>
+
+<!-- ================= TABBAR ================= -->
+<nav id="tabbar" aria-label="Hauptnavigation">
+  <button data-view="view-start" type="button" aria-label="Start">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6h-6v6H4a1 1 0 01-1-1v-9z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+    Start
+  </button>
+  <button data-view="view-sofort" type="button" aria-label="Sofort-Hilfe">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M12 3a7 7 0 00-4 12.7c.7.6 1 1.6 1 2.3h6c0-.7.3-1.7 1-2.3A7 7 0 0012 3zM9.5 21h5M10.5 18.5h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Sofort
+  </button>
+  <button data-view="view-werkzeuge" type="button" aria-label="Werkzeuge">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M14.7 6.3a4.5 4.5 0 00-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 005.6-6L14.5 12l-2.5-2.5 2.7-3.2z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+    Werkzeuge
+  </button>
+  <button data-view="view-sos" type="button" aria-label="Notfall">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7.5-4.6-9.5-9C1 8 3 4.5 6.5 4.5c2 0 3.6 1.1 4.5 2.7.9-1.6 2.5-2.7 4.5-2.7C19 4.5 21 8 19.5 12c-2 4.4-7.5 9-7.5 9z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+    SOS
+  </button>
+  <button data-view="view-karte" type="button" aria-label="Karte">
+    <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M7 9.5h10M7 13h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    Karte
+  </button>
+</nav>
+
+<script>
+/* ============================================================
+   DEIN HAFEN — Logik
+   ============================================================ */
+(function(){
+"use strict";
+window.addEventListener('error',function(e){document.title='JS-FEHLER: '+e.message+' @ '+(e.lineno||'?');});
+var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var store = {
+  get:function(k,d){ try{var v=localStorage.getItem('hafen:'+k);return v?JSON.parse(v):d;}catch(e){return d;} },
+  set:function(k,v){ try{localStorage.setItem('hafen:'+k,JSON.stringify(v));}catch(e){} scheduleAutoSave(); },
+  del:function(k){ try{localStorage.removeItem('hafen:'+k);}catch(e){} scheduleAutoSave(); }
+};
+
+/* ---------- Name (optional, nur lokal) ---------- */
+var NAME = store.get('name','');
+function applyName(){
+  var gate=document.getElementById('nameGate'),
+      hello=document.getElementById('helloLine'),
+      sos=document.getElementById('sosIntro'),
+      lt=document.getElementById('logToday'),
+      sn=document.getElementById('startName');
+  if(NAME){
+    gate.hidden=true; hello.hidden=false;
+    hello.textContent='Schön, dass du da bist, '+NAME+'. Der Hafen hat auf dich gewartet.';
+    if(sos) sos.textContent=NAME+', du musst das nicht allein aushalten. Auch dann nicht, wenn du findest, es sei «nicht schlimm genug». Die Gespräche sind vertraulich.';
+    if(lt) lt.textContent='Heute, '+NAME;
+    if(sn) sn.value=NAME;
+  } else {
+    gate.hidden=false; hello.hidden=true;
+    if(sos) sos.textContent='Du musst das nicht allein aushalten. Auch dann nicht, wenn du findest, es sei «nicht schlimm genug». Die Gespräche sind vertraulich.';
+    if(lt) lt.textContent='Heute';
+    if(sn) sn.value='';
+  }
+}
+function setName(v){
+  NAME=(v||'').trim().slice(0,30);
+  if(NAME) store.set('name',NAME); else store.del('name');
+  applyName();
+}
+document.getElementById('nameSave').addEventListener('click',function(){
+  setName(document.getElementById('nameInput').value);
+  toast(NAME?('Willkommen an Bord, '+NAME+'.'):'Okay – ich nenne dich einfach «du». Das passt auch.');
+});
+document.getElementById('nameSkip').addEventListener('click',function(){
+  document.getElementById('nameGate').hidden=true;
+});
+document.getElementById('nameInput').addEventListener('keydown',function(e){
+  if(e.key==='Enter') document.getElementById('nameSave').click();
+});
+document.getElementById('startNameSave').addEventListener('click',function(){
+  setName(document.getElementById('startName').value);
+  toast(NAME?('Gespeichert – der Hafen kennt dich jetzt als '+NAME+'.'):'Name entfernt – du bleibst einfach «du». Alles gut.');
+});
+document.getElementById('startNameRemove').addEventListener('click',function(){ setName(''); });
+applyName();
+
+/* ---------- Toast & Anker ---------- */
+var toastEl=document.getElementById('toast'), toastT=null;
+function toast(msg){ toastEl.textContent=msg; toastEl.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(function(){toastEl.classList.remove('show');},2600); }
+function anchors(){ return store.get('anchors',0); }
+function addAnchor(n,why){ var a=anchors()+n; store.set('anchors',a); document.getElementById('anchorCount').textContent=a; toast('⚓ +'+n+' Anker — '+(NAME?NAME+': ':'')+why); }
+document.getElementById('anchorCount').textContent=anchors();
+
+/* ---------- Sterne-Canvas ---------- */
+(function(){
+  var c=document.getElementById('stars'),x=c.getContext('2d'),stars=[],raf;
+  function size(){ c.width=c.offsetWidth*devicePixelRatio; c.height=c.offsetHeight*devicePixelRatio; }
+  function make(){ stars=[]; var n=reduced?60:130; for(var i=0;i<n;i++) stars.push({x:Math.random()*c.width,y:Math.random()*c.height*.62,r:(Math.random()*1.4+.4)*devicePixelRatio,p:Math.random()*Math.PI*2,s:.4+Math.random()*1.2}); }
+  function draw(t){ x.clearRect(0,0,c.width,c.height); for(var i=0;i<stars.length;i++){var st=stars[i];var a=reduced?.7:.35+.65*Math.abs(Math.sin(t/1000*st.s+st.p));x.globalAlpha=a;x.fillStyle='#F4F1E2';x.beginPath();x.arc(st.x,st.y,st.r,0,7);x.fill();} x.globalAlpha=1; if(!reduced) raf=requestAnimationFrame(draw); }
+  size();make();draw(0); addEventListener('resize',function(){size();make(); if(reduced) draw(0);});
+})();
+
+/* ---------- Navigation ---------- */
+var views=['view-start','view-sofort','view-werkzeuge','view-sos','view-karte'];
+function renderCardView(){
+  var el=document.getElementById('cardFull'); if(!el) return;
+  var t=store.get('card','');
+  if(t){ el.textContent=t; el.classList.remove('empty'); }
+  else { el.textContent=CARD_TEMPLATE; el.classList.add('empty'); }
+}
+function show(id,push){
+  views.forEach(function(v){ document.getElementById(v).classList.toggle('active',v===id); });
+  document.querySelectorAll('#tabbar button').forEach(function(b){ b.classList.toggle('on',b.getAttribute('data-view')===id); });
+  if(id==='view-karte') renderCardView();
+  var night=(id==='view-sofort'||id==='view-sos');
+  document.body.style.background=night?'#0B1026':'var(--paper)';
+  document.getElementById('app').style.background=night?'#0B1026':'var(--paper)';
+  if(push!==false){ try{ history.replaceState(null,'','#'+id); }catch(e){} }
+  var app=document.getElementById('app');
+  window.scrollTo({top:app?app.offsetTop:0,behavior:'auto'});
+}
+document.querySelectorAll('[data-view]').forEach(function(el){
+  el.addEventListener('click',function(e){ e.preventDefault(); show(el.getAttribute('data-view')); });
+});
+document.getElementById('doorNow').addEventListener('click',function(){ show('view-sofort'); });
+document.getElementById('doorPrep').addEventListener('click',function(){ show('view-werkzeuge'); });
+
+/* ============================================================
+   ATEM-ORB
+   ============================================================ */
+var orb=document.getElementById('orb'), orbWord=document.getElementById('orbWord'),
+    orbMeta=document.getElementById('orbMeta'), orbTimer=null, orbRound=0, orbActive=false, ORB_MAX=6;
+function orbInhale(){
+  if(!orbActive) return;
+  orb.classList.remove('exhale'); orb.style.transform='scale(1.06)';
+  orbWord.textContent='Einatmen …';
+  orbTimer=setTimeout(orbExhale,4000);
+}
+function orbExhale(){
+  if(!orbActive) return;
+  orbRound++;
+  orb.classList.add('exhale'); orb.style.transform='scale(.8)';
+  orbWord.textContent='Ausatmen …';
+  orbMeta.textContent='Runde '+Math.min(orbRound,ORB_MAX)+' von '+ORB_MAX;
+  if(orbRound>=ORB_MAX){
+    orbTimer=setTimeout(function(){
+      orbActive=false;
+      orbWord.textContent=NAME?('Gut gemacht, '+NAME+'.'):'Angekommen.';
+      orbMeta.textContent=NAME?(NAME+', du warst dabei. Sechs Runden. Das zählt.'):'Du warst dabei. Sechs Runden. Das zählt.';
+      orb.style.transform='scale(.92)';
+      addAnchor(1,'sechs Atemrunden geschafft');
+    },6000);
+  } else orbTimer=setTimeout(orbInhale,6000);
+}
+document.getElementById('orbStart').addEventListener('click',function(){
+  clearTimeout(orbTimer); orbActive=true; orbRound=0;
+  orbMeta.textContent='Runde 1 von '+ORB_MAX;
+  orb.style.transition='none'; orb.style.transform='scale(.8)';
+  void orb.offsetWidth; orb.style.transition='';
+  if(reduced){ orbInhale(); } else orbTimer=setTimeout(orbInhale,400);
+});
+document.getElementById('orbStop').addEventListener('click',function(){
+  orbActive=false; clearTimeout(orbTimer);
+  orbWord.textContent=NAME?('Okay, '+NAME+'. Du darfst.'):'Okay. Du darfst.'; orbMeta.textContent='Gestoppt. Jeder Atemzug zählt – auch ohne Ende.';
+  orb.style.transform='scale(.86)';
+});
+
+/* ============================================================
+   GROUNDING 5-4-3-2-1
+   ============================================================ */
+var groundDef=[
+  {n:5,s:'Sehen',q:'Dinge, die du sehen kannst',ex:'ein Licht, eine Form, eine Farbe'},
+  {n:4,s:'Fühlen',q:'Dinge, die du fühlen kannst',ex:'Stoff der Hose, der Boden unter den Füssen, Luft auf der Haut'},
+  {n:3,s:'Hören',q:'Töne, die du hören kannst',ex:'ein Motor, das Atmen, ein Vogel'},
+  {n:2,s:'Riechen',q:'Gerüche, die du erschnupperst',ex:'Kaffee, Seife, Regen'},
+  {n:1,s:'Schmecken',q:'Einen Geschmack im Mund',ex:'Zahnpasta, ein Schluck Wasser'}
+];
+var groundState=groundDef.map(function(){return 0;});
+var gWrap=document.getElementById('groundSteps');
+groundDef.forEach(function(g,i){
+  var d=document.createElement('div'); d.className='gstep';
+  d.innerHTML='<div class="gnum">'+g.n+'</div>'+
+    '<div class="gtxt"><b>'+g.q+'</b><small>'+g.ex+'</small></div>'+
+    '<div class="gcount"><button type="button" data-g="-1" aria-label="weniger">−</button><span class="val">0</span><button type="button" data-g="1" aria-label="mehr">+</button></div>';
+  gWrap.appendChild(d);
+});
+function groundUpdate(){
+  var total=0,need=0;
+  groundDef.forEach(function(g,i){
+    var row=gWrap.children[i], v=groundState[i];
+    row.querySelector('.val').textContent=v+'/'+g.n;
+    row.classList.toggle('done',v>=g.n);
+    total+=v; need+=g.n;
+  });
+  document.getElementById('groundBar').style.width=(total/need*100)+'%';
+  var meta=document.getElementById('groundMeta');
+  if(total>=need){ meta.textContent=NAME?(NAME+', du bist gelandet. Hier ist es ruhig. ⚓'):'Gelandet. Du bist hier – nicht im Sturm. ⚓'; }
+  else meta.textContent='';
+}
+gWrap.addEventListener('click',function(e){
+  var b=e.target.closest('button[data-g]'); if(!b) return;
+  var row=b.closest('.gstep'), i=Array.prototype.indexOf.call(gWrap.children,row);
+  var delta=+b.getAttribute('data-g'), g=groundDef[i];
+  var nv=Math.max(0,Math.min(g.n,groundState[i]+delta));
+  var completedBefore=groundState.reduce(function(a,b){return a+b;},0)>=groundDef.reduce(function(a,b){return a+b.n;},0);
+  groundState[i]=nv; groundUpdate();
+  var now=groundState.reduce(function(a,b){return a+b;},0)>=groundDef.reduce(function(a,b){return a+b.n;},0);
+  if(now&&!completedBefore) addAnchor(1,'Landung 5·4·3·2·1 geschafft');
+});
+groundUpdate();
+
+/* ---------- Körper-Reset Feedback ---------- */
+var resetMsgs={
+  resetWater:'Kaltes Wasser über die Handgelenke – 30 Sekunden. Der Alarm im Körper wird leiser.',
+  resetPress:'Handflächen fest zusammendrücken. 10 … 9 … 8 … bis 1. Dreimal. Die Spannung hat jetzt ein Ventil.',
+  resetLeave:'Aufstehen und raus. Egal wohin – jeder Schritt weg vom Ort ist ein Schritt zurück zu dir.',
+  resetStim:'Wippen, drehen, zählen – erlaubt. Dein Körper weiss, was er braucht. Niemand muss das verstehen.'
+};
+['resetWater','resetPress','resetLeave','resetStim'].forEach(function(id){
+  document.getElementById(id).addEventListener('click',function(){
+    document.getElementById('resetMeta').textContent=resetMsgs[id];
+  });
+});
+document.getElementById('showCardBtn').addEventListener('click',function(){
+  show('view-karte');
+});
+
+/* ============================================================
+   TOOL-INSELN (Definition + Render)
+   ============================================================ */
+var ICONS={
+  overload:'<svg class="tglyph" viewBox="0 0 54 54" fill="none"><path d="M10 38V22m11 16V12m11 26V26m11 12V18" stroke="#2C4C41" stroke-width="3" stroke-linecap="round"/><path d="M6 44h42" stroke="#B08F4C" stroke-width="2.5" stroke-linecap="round"/></svg>',
+  inertia:'<svg class="tglyph" viewBox="0 0 54 54" fill="none"><circle cx="27" cy="27" r="19" stroke="#2C4C41" stroke-width="3"/><path d="M27 16v11l8 5" stroke="#B08F4C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  fear:'<svg class="tglyph" viewBox="0 0 54 54" fill="none"><path d="M27 6l17 9.5v19L27 44l-17-9.5v-19L27 6z" stroke="#2C4C41" stroke-width="3" stroke-linejoin="round"/><path d="M20 27l5 5 10-11" stroke="#B08F4C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  empty:'<svg class="tglyph" viewBox="0 0 54 54" fill="none"><path d="M10 40c6-4 8-14 8-20a9 9 0 0118 0c0 6 2 16 8 20" stroke="#2C4C41" stroke-width="3" stroke-linecap="round"/><path d="M14 46h26" stroke="#B08F4C" stroke-width="3" stroke-linecap="round"/></svg>',
+  show:'<svg class="tglyph" viewBox="0 0 54 54" fill="none"><circle cx="27" cy="20" r="8" stroke="#2C4C41" stroke-width="3"/><path d="M11 46c2-9 8-13 16-13s14 4 16 13" stroke="#2C4C41" stroke-width="3" stroke-linecap="round"/><path d="M44 12l3 3 6-6" stroke="#B08F4C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  unknown:'<svg class="tglyph" viewBox="0 0 54 54" fill="none"><path d="M18 20a9 9 0 1113 8c-2 1-3 2-3 5" stroke="#2C4C41" stroke-width="3" stroke-linecap="round"/><circle cx="27" cy="42" r="2.5" fill="#B08F4C"/><path d="M27 6v4M8 27H4m46 0h-4M13 12l3 3m25-3l-3 3" stroke="#B08F4C" stroke-width="2.5" stroke-linecap="round"/></svg>',
+  urgent:'<svg class="tglyph" viewBox="0 0 54 54" fill="none"><path d="M27 48S9 35 6 22 14 7 21 9c3.5 1 5.5 3 6 5 .5-2 2.5-4 6-5 7-2 15 3 12 16S27 48 27 48z" stroke="#A9522C" stroke-width="3" stroke-linejoin="round"/><path d="M27 18v10m0 5v2" stroke="#A9522C" stroke-width="3" stroke-linecap="round"/></svg>',
+  log:'<svg class="tglyph" viewBox="0 0 54 54" fill="none"><rect x="10" y="8" width="34" height="38" rx="3" stroke="#E4D6AE" stroke-width="3"/><path d="M18 20h18M18 28h18M18 36h10" stroke="#E4D6AE" stroke-width="2.5" stroke-linecap="round"/></svg>'
+};
+
+var ROOMS={
+  overload:{num:'01',title:'Mir ist alles zu viel',hint:'Lärm, Licht, Menschen, Nähe',
+    sofort:'Kopfhörer auf oder Ohren zu. Sechs Mal langsam ausatmen – doppelt so lange wie das Einatmen. Nicht mehr versuchen, es auszuhalten.',
+    sections:[
+      {h:'Werkzeuge',list:[
+        ['Ort wechseln','2 Min.','WC, Treppenhaus, Auto, hinter der Halle. Hauptsache aus dem Blickfeld der anderen. Du musst niemandem erklären, wohin du gehst.'],
+        ['Reize kappen','','Kapuze auf, Sonnenbrille, Kopfhörer ohne Musik, Bildschirm dunkel, Rücken zur Wand. Jeder Reiz, den du abschaltest, gibt Kapazität zurück.'],
+        ['Kaltes Wasser','30 Sek.','Handgelenke oder Gesicht unter kaltes Wasser. Das holt den Körper schneller zurück als jedes Zureden.'],
+        ['Druck','','Handflächen fest aufeinander drücken, zehn Sekunden halten, dreimal. Oder gegen die Wand lehnen, schwere Decke, enge Jacke.'],
+        ['Stimmen','','Wippen, mit dem Fuss wackeln, ein glattes Ding in der Tasche drehen, mit den Fingern zählen. Du musst das nicht erklären. Es hilft dem Körper.'],
+        ['Der Satz','','«Ich brauche zehn Minuten. Ich komme wieder.» Aufsagen, gehen, nicht auf die Antwort warten.']
+      ]},
+      {h:'Reize-Kappe: abhaken, was du schon erledigt hast',widget:'senses'},
+      {h:'Wenn es nach 20 Minuten nicht besser ist',html:'<p style="color:var(--ink-2);line-height:1.5">Dann ist dieser Tag voll. Nach Hause gehen ist kein Rückzug, sondern die richtige Antwort. Wenn es mehr ist: <button class="wbtn small clay" data-goto="view-sos" type="button">zum Notfall-Bereich</button></p>'}
+    ]},
+  inertia:{num:'02',title:'Ich komme nicht in Gang',hint:'Die Aufgabe ist da, ich bleibe sitzen',
+    sofort:'Nicht «lernen» hinschreiben, sondern den kleinsten Schritt: «Buch auf Seite 40 aufschlagen». Und dann nur das tun.',
+    sections:[
+      {h:'Der 5-Minuten-Anker',widget:'timer'},
+      {h:'Zettel ziehen – wenn die Wahl blockiert',widget:'zettel'},
+      {h:'Werkzeuge',list:[
+        ['Der kleinste Schritt','','Ein Verb, eine Handlung: «Datei öffnen», «Zettel nehmen», «Schuhe anziehen». Nicht die ganze Aufgabe in den Kopf holen.'],
+        ['Immer der gleiche Start','','Gleicher Ort, gleiches Getränk, gleiche Musik, gleiche Reihenfolge. Der Anfang wird zur Gewohnheit und braucht dann keine Entscheidung mehr.'],
+        ['Body-Doubling','20 Min.','Jemand sitzt daneben und arbeitet an etwas Eigenem. Ihr müsst nicht sprechen. Die Anwesenheit trägt den Anfang.'],
+        ['Anstupser','','Mit einer Person vereinbaren: «Frag mich um halb drei, ob ich angefangen habe.» Ein Anstoss von aussen ersetzt, was du gerade nicht selbst aufbringen kannst.']
+      ]},
+      {h:'Hakt es an einer anderen Stelle?',routes:[['03','Eher Angst davor','fear'],['04','Eher leer und müde','empty'],['06','Keine Ahnung, was es ist','unknown']]}
+    ]},
+  fear:{num:'03',title:'Angst vor dem, was kommt',hint:'Prüfung, Termin, Entscheidung',
+    sofort:'Zwei Spalten: «Das weiss ich» und «Das weiss ich nicht». Die rechte Spalte ist keine Drohung – sie ist die Liste der Fragen, die du stellen darfst.',
+    sections:[
+      {h:'Unbekanntes zu Fragen machen',widget:'questions'},
+      {h:'Deine Stufenleiter',widget:'ladder'},
+      {h:'Das Drehbuch für den grossen Tag',widget:'script'},
+      {h:'Werkzeuge',list:[
+        ['Sorgenzeit','15 Min.','Grübeln ist erlaubt – aber nur um 18 Uhr. Kommt ein Gedanke tagsüber: «18 Uhr» sagen und weitergehen. Am Abend wirklich setzen und zu Ende denken.'],
+        ['Atmen 4–6','6 Runden','Vier Sekunden ein, sechs aus. Ein Signal an den Körper, dass die Gefahr nicht akut ist. Im Nacht-Bereich wartet der Atem-Orb.'],
+        ['Der schlechte Plan','','Aufschreiben: Was passiert, wenn es schiefgeht? Wen rufe ich an? Was sage ich dann? Wer einen Plan B hat, hat weniger Angst.'],
+        ['Umformulieren','','Statt «Ich schaffe es nicht»: «Ich weiss noch nicht, wie es geht.» Aufschreiben und dorthin legen, wo du es morgens liest.']
+      ]},
+      {h:'Wenn der Körper zu viel macht',html:'<p style="color:var(--ink-2);line-height:1.5">Zittrige Hände, Herzrasen, Übelkeit: ab in den Sofort-Bereich – Wasser, raus, Atem-Orb.</p>'}
+    ]},
+  empty:{num:'04',title:'Ich bin leer',hint:'Erschöpfung, Nachwirkungen, nichts geht mehr',
+    sofort:'Heute ist Erholung die Aufgabe, nicht die Belohnung. Drei Dinge: trinken, essen, hinlegen. Sonst nichts.',
+    sections:[
+      {h:'Die Zeichen zählen',widget:'signs'},
+      {h:'Eine Sache absagen',widget:'cancel'},
+      {h:'Werkzeuge',list:[
+        ['Telefon umdrehen','','Nachrichten aus, keine Bilder, keine Videos. Eine einzige Person darf anrufen – der Rest wartet bis morgen.'],
+        ['Klein statt Null','10 Min.','Fenster auf, duschen, zehn Minuten vor die Tür. Kein Sport, kein Programm, nichts, was du «schaffen» musst.'],
+        ['Die Aufschiebe-Liste','','Alles, was heute nicht geht, auf einen Zettel. Dann gilt: morgen. Der Zettel nimmt es dir ab.'],
+        ['Nachwirkungen sind normal','','Nach einer Prüfung oder einem vollen Tag ist ein bis zwei Tage Leere keine Schwäche. Autistischer Burnout braucht oft Wochen bis Monate – das heisst nicht, dass es nie besser wird.']
+      ]},
+      {h:'Wenn die Leere zwei Wochen bleibt',html:'<p style="color:var(--ink-2);line-height:1.5">Dann zur Hausärztin oder Fachstelle – oder anrufen: <button class="wbtn small clay" data-goto="view-sos" type="button">Nummern im Notfall-Bereich</button></p>'}
+    ]},
+  show:{num:'05',title:'Ich muss mich zeigen',hint:'Gespräch, Referat, Bewerbung, viele Leute',
+    sofort:'Drei Sätze aufschreiben, die du sagen wirst. Sie sind dein Geländer für den Moment, in dem der Kopf leer wird.',
+    sections:[
+      {h:'Satz-Karten – antippen zum Umdrehen',widget:'flip'},
+      {h:'Werkzeuge',list:[
+        ['Zehn Minuten früher','10 Min.','Nicht die Person sein, die atemlos hereinkommt. Sitzplatz am Rand, bei der Tür oder mit dem Rücken zur Wand.'],
+        ['Ein Termin pro Tag','','Wenn es geht: nicht zwei Gespräche hintereinander. Danach fünfzehn Minuten ohne Menschen, bevor du etwas anderes tust.'],
+        ['Der Blick','','Du musst nicht in die Augen schauen. Ein Punkt neben dem Gesicht reicht. Üben, wenn du willst: vor dem Spiegel, drei Sekunden.'],
+        ['Kostüm ablegen','15 Min.','Nach dem Termin: Jacke aus, Kopfhörer auf, nichts mehr mit Menschen. Das ist kein Rückzug – das ist das Ausziehen der Rüstung.'],
+        ['Offenlegen ist deine Wahl','','Einer Person reicht, mit einem Satz: «Ich habe eine Autismus-Diagnose. Für Prüfungen brauche ich …» Genau das ist der Weg zum Nachteilsausgleich.'],
+        ['Danach: ein Satz','','Ins Logbuch: Was war heute teuer? Was hat getragen? Nach drei Wochen weisst du, was du bündeln und was du verteilen musst.']
+      ]}
+    ]},
+  unknown:{num:'06',title:'Ich weiss nicht, was los ist',hint:'Alles ist komisch, ohne Namen',
+    sofort:'Körper absuchen: Kopf, Brust, Bauch, Schultern. Wo ist es eng? Einmal tief ausatmen. Dann wähl die Weiche, die sich zuerst richtig anfühlt.',
+    sections:[
+      {h:'Welche Insel passt?',routes:[
+        ['01','Zu laut, zu viele Menschen, alles zu nah','overload'],
+        ['02','Eine Aufgabe, die ich nicht anfange','inertia'],
+        ['03','Ein Termin, der kommt','fear'],
+        ['04','Seit Tagen leer und müde','empty'],
+        ['05','Ich muss gleich unter Leute','show'],
+        ['07','Es ist mehr als Unbehagen',null,'view-sos']
+      ]},
+      {h:'Immer gut',list:[
+        ['Wasser','','Ein grosses Glas, langsam. Viele «komische» Zustände sind Hunger, Durst oder zu wenig Schlaf.'],
+        ['Zehn Minuten raus','10 Min.','Vor die Tür, ans Fenster, auf den Balkon. Nicht, um sich zu beruhigen – nur, um den Ort zu wechseln.'],
+        ['Zehn Minuten Lieblingsding','10 Min.','Ohne Zweck, ohne Nutzen. Das ist keine verlorene Zeit – es ist Wiederherstellung.']
+      ]}
+    ]}
+};
+
+/* Karten rendern */
+var grid=document.getElementById('toolgrid');
+Object.keys(ROOMS).forEach(function(key){
+  var r=ROOMS[key];
+  var b=document.createElement('button');
+  b.className='toolcard'; b.type='button'; b.setAttribute('data-room',key);
+  b.innerHTML='<span class="tnum">INSEL '+r.num+'</span>'+ICONS[key]+'<h3>'+r.title+'</h3><p>'+r.hint+'</p><span class="open">Insel betreten →</span>';
+  grid.appendChild(b);
+});
+var logCard=document.createElement('button');
+logCard.className='toolcard logcard'; logCard.type='button'; logCard.setAttribute('data-room','logbook');
+logCard.innerHTML='<span class="tnum">DEIN LOGBUCH</span>'+ICONS.log+'<h3>Energie & Anker</h3><p>Drei Zeilen pro Abend: Was war teuer, was hat getragen, wie erschöpft bin ich? Nach vier Wochen siehst du Muster.</p><span class="open">Logbuch öffnen →</span>';
+grid.appendChild(logCard);
+
+/* Räume rendern */
+var roomsWrap=document.getElementById('rooms');
+function li(arr){ return '<li><b class="t">'+arr[0]+(arr[1]?'<i class="pill">'+arr[1]+'</i>':'')+'</b><span class="d">'+arr[2]+'</span></li>'; }
+function renderRoom(key){
+  var r=ROOMS[key];
+  var el=document.createElement('div');
+  el.className='room'; el.id='room-'+key; el.setAttribute('role','dialog'); el.setAttribute('aria-modal','true');
+  var body='<div class="room-head"><span class="rh-num">INSEL '+r.num+'</span><h3>'+r.title+'</h3><button class="room-close" type="button" aria-label="Schliessen">✕</button></div>'+
+    '<div class="room-body"><div class="sofort-box"><span class="tag">Der erste Satz · sofort</span>'+r.sofort+'</div>';
+  r.sections.forEach(function(s){
+    if(s.h) body+='<h4>'+s.h+'</h4>';
+    if(s.list) body+='<ul class="tool-list">'+s.list.map(li).join('')+'</ul>';
+    if(s.html) body+=s.html;
+    if(s.routes){
+      body+='<div class="routegrid">'+s.routes.map(function(rt){
+        var act=rt[3]?('data-goto="'+rt[3]+'"'):('data-roomlink="'+rt[2]+'"');
+        var label=rt[0]+(rt[2]?' · '+ROOMS[rt[2]].title:' · Notfall');
+        return '<button class="route-btn" type="button" '+act+'><b>'+label+'</b>'+rt[1]+'</button>';
+      }).join('')+'</div>';
+    }
+    if(s.widget) body+='<div class="widget" data-widget="'+s.widget+'"></div>';
+  });
+  body+='</div>';
+  el.innerHTML=body;
+  roomsWrap.appendChild(el);
+  return el;
+}
+Object.keys(ROOMS).forEach(renderRoom);
+renderLogbook();
+
+function openRoom(key){
+  var el=document.getElementById('room-'+key);
+  if(!el) el=renderRoom(key);
+  el.classList.add('open');
+  el.scrollTop=0;
+  document.body.style.overflow='hidden';
+  var w=el.querySelector('[data-widget]'); // init widgets lazily
+  el.querySelectorAll('[data-widget]').forEach(initWidget);
+  el.querySelector('.room-close').focus({preventScroll:true});
+}
+function closeRooms(){
+  document.querySelectorAll('.room.open').forEach(function(r){ r.classList.remove('open'); });
+  document.body.style.overflow='';
+}
+document.addEventListener('click',function(e){
+  var opener=e.target.closest('[data-room]');
+  if(opener){ openRoom(opener.getAttribute('data-room')); return; }
+  var closer=e.target.closest('.room-close');
+  if(closer){ closeRooms(); return; }
+  if(e.target.classList&&e.target.classList.contains('room')){ closeRooms(); return; }
+  var link=e.target.closest('[data-roomlink]');
+  if(link){ closeRooms(); openRoom(link.getAttribute('data-roomlink')); return; }
+  var goto=e.target.closest('[data-goto]');
+  if(goto){ closeRooms(); show(goto.getAttribute('data-goto')); return; }
+});
+document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeRooms(); });
+
+/* ============================================================
+   WIDGETS
+   ============================================================ */
+function initWidget(w){
+  if(w.dataset.done) return; w.dataset.done='1';
+  var type=w.getAttribute('data-widget');
+  if(type==='timer') widgetTimer(w);
+  else if(type==='zettel') widgetZettel(w);
+  else if(type==='questions') widgetQuestions(w);
+  else if(type==='ladder') widgetLadder(w);
+  else if(type==='script') widgetScript(w);
+  else if(type==='flip') widgetFlip(w);
+  else if(type==='signs') widgetSigns(w);
+  else if(type==='cancel') widgetCancel(w);
+  else if(type==='senses') widgetSenses(w);
+}
+
+/* --- 5-Min-Timer --- */
+function widgetTimer(w){
+  w.innerHTML='<h5>Fünf Minuten. Mehr nicht.</h5>'+
+    '<div class="timerwrap"><svg class="timersvg" viewBox="0 0 120 120"><circle class="ttrack" cx="60" cy="60" r="52"/><circle class="tprog" cx="60" cy="60" r="52" id="tprog"/><text class="ttime" x="60" y="69" text-anchor="middle" id="ttime">5:00</text></svg></div>'+
+    '<div class="wrow" style="justify-content:center;margin-top:8px"><button class="wbtn solid" id="tstart" type="button">Start</button><button class="wbtn" id="treset" type="button">Zurücksetzen</button></div>'+
+    '<p style="font-size:.9rem;color:var(--ink-2);margin:12px 0 0">Danach darfst du aufhören. Meistens bleibst du – und wenn nicht: Du hast angefangen. Das war der ganze Trick.</p>';
+  var CIRC=2*Math.PI*52, total=300, left=total, running=false, iv=null;
+  var prog=w.querySelector('#tprog'), time=w.querySelector('#ttime');
+  prog.style.strokeDasharray=CIRC; prog.style.strokeDashoffset=0;
+  function fmt(s){ return Math.floor(s/60)+':'+('0'+s%60).slice(-2); }
+  function tick(){
+    left--; if(left<=0){ clearInterval(iv); running=false; left=0; time.textContent='0:00';
+      prog.style.strokeDashoffset=CIRC;
+      time.textContent='Fertig.'; toast(NAME?(NAME+', 5 Minuten geschafft – du bist in Gang.'):'5 Minuten geschafft – du bist in Gang.'); addAnchor(1,'5-Minuten-Anker gelegt');
+      if(navigator.vibrate) navigator.vibrate([120,60,120]);
+      return; }
+    time.textContent=fmt(left);
+    prog.style.strokeDashoffset=CIRC*(1-left/total);
+  }
+  w.querySelector('#tstart').addEventListener('click',function(){
+    if(running){ clearInterval(iv); running=false; this.textContent='Weiter'; }
+    else { running=true; this.textContent='Pause'; iv=setInterval(tick,1000); }
+  });
+  w.querySelector('#treset').addEventListener('click',function(){
+    clearInterval(iv); running=false; left=total; time.textContent='5:00'; prog.style.strokeDashoffset=0;
+    w.querySelector('#tstart').textContent='Start';
+  });
+}
+
+/* --- Zettel ziehen --- */
+function widgetZettel(w){
+  w.innerHTML='<h5>Zettel ziehen</h5>'+
+    '<p style="font-size:.92rem;color:var(--ink-2);margin:0 0 10px">Wenn du zwischen mehreren Dingen nicht wählen kannst: alle hinschreiben, einen ziehen, nicht zurücklegen. Zehn Sekunden, eine Entscheidung.</p>'+
+    '<div class="wrow"><input class="winput" id="zinput" placeholder="Option hinschreiben …" maxlength="60"><button class="wbtn" id="zadd" type="button">Hinzufügen</button></div>'+
+    '<div class="chips" id="zchips"></div>'+
+    '<div class="zettel-stage"><div class="zresult" id="zresult">Deine Zettel warten hier.</div></div>'+
+    '<div class="wrow" style="justify-content:center"><button class="wbtn solid" id="zdraw" type="button">Einen Zettel ziehen</button></div>';
+  var opts=store.get('zettel',[]);
+  var chips=w.querySelector('#zchips'), res=w.querySelector('#zresult'), input=w.querySelector('#zinput');
+  function drawChips(){
+    chips.innerHTML='';
+    opts.forEach(function(o,i){
+      var c=document.createElement('span'); c.className='chip';
+      c.innerHTML=o+' <button type="button" data-i="'+i+'" aria-label="entfernen">✕</button>';
+      chips.appendChild(c);
+    });
+    store.set('zettel',opts);
+  }
+  function add(){
+    var v=input.value.trim(); if(!v) return; opts.push(v); input.value=''; input.focus(); drawChips();
+  }
+  w.querySelector('#zadd').addEventListener('click',add);
+  input.addEventListener('keydown',function(e){ if(e.key==='Enter') add(); });
+  chips.addEventListener('click',function(e){
+    var b=e.target.closest('button[data-i]'); if(!b) return;
+    opts.splice(+b.getAttribute('data-i'),1); drawChips();
+  });
+  w.querySelector('#zdraw').addEventListener('click',function(){
+    if(!opts.length){ res.textContent='Schreib zuerst zwei, drei Optionen oben rein.'; return; }
+    res.classList.add('rolling');
+    var spin=reduced?0:14, i=0;
+    var cyc=setInterval(function(){
+      res.textContent=opts[Math.floor(Math.random()*opts.length)];
+      if(++i>=spin){ clearInterval(cyc); res.classList.remove('rolling');
+        var pick=opts[Math.floor(Math.random()*opts.length)];
+        res.textContent='→ '+pick;
+        opts.splice(opts.indexOf(pick),1); drawChips();
+        toast(NAME?('Gezogen, '+NAME+': '+pick+'. Kein Zurücklegen.'):('Gezogen: '+pick+'. Kein Zurücklegen.'));
+      }
+    },90);
+  });
+  drawChips();
+}
+
+/* --- Fragen-Spalten --- */
+function widgetQuestions(w){
+  w.innerHTML='<h5>Zwei Spalten: gewusst / nicht gewusst</h5>'+
+    '<p style="font-size:.92rem;color:var(--ink-2);margin:0 0 10px">Alles Ungewisse aufschreiben und einsortieren. Was du nicht weisst, wird zur Frage – und Fragen darfst du stellen.</p>'+
+    '<div class="wrow"><input class="winput" id="qinput" placeholder="Was weiss ich nicht? z. B. Wo genau ist der Raum?" maxlength="90"><button class="wbtn" id="qadd" type="button">Eintragen</button></div>'+
+    '<div style="display:grid;gap:12px;grid-template-columns:1fr 1fr;margin-top:12px" class="qcols">'+
+    '<div><b style="font-size:.85rem;color:var(--pine)">DAS WEISS ICH</b><ul class="logentries" id="qknown" style="margin-top:8px"></ul></div>'+
+    '<div><b style="font-size:.85rem;color:var(--clay)">DAS WEISS ICH NICHT → wird zur Frage</b><ul class="logentries" id="qunknown" style="margin-top:8px"></ul></div>'+
+    '</div>'+
+    '<h5 style="margin-top:18px">Meine Fragen <span style="font-weight:400;font-size:.85rem;color:var(--mute)">(abgehakt = gestellt oder geklärt)</span></h5>'+
+    '<ul class="logentries" id="qquestions"></ul>'+
+    '<p style="font-size:.88rem;color:var(--mute);margin:10px 0 0">Eine Mail reicht: «Guten Tag, ich habe eine Frage zu … Danke.» Zwei Sätze sind genug.</p>';
+  var data=store.get('questions',{known:[],unknown:[],asked:[]});
+  var lists={known:w.querySelector('#qknown'),unknown:w.querySelector('#qunknown'),asked:w.querySelector('#qquestions')};
+  function save(){ store.set('questions',data); }
+  function renderList(ul,arr,kind){
+    ul.innerHTML='';
+    arr.forEach(function(item,i){
+      var li=document.createElement('li');
+      li.innerHTML='<span style="flex:1">'+item+'</span>'+
+        (kind==='asked'
+          ? '<button class="wbtn small" data-act="done" data-i="'+i+'" type="button">✓ erledigt</button>'
+          : '<button class="wbtn small clay" data-act="ask" data-i="'+i+'" data-kind="'+kind+'" type="button">→ zur Frage machen</button>')+
+        '<button class="wbtn small" data-act="del" data-i="'+i+'" data-kind="'+kind+'" type="button" aria-label="löschen">✕</button>';
+      ul.appendChild(li);
+    });
+  }
+  function renderAll(){ renderList(lists.known,data.known,'known'); renderList(lists.unknown,data.unknown,'unknown'); renderList(lists.asked,data.asked,'asked'); save(); }
+  w.querySelector('#qadd').addEventListener('click',function(){
+    var inp=w.querySelector('#qinput'), v=inp.value.trim(); if(!v) return;
+    data.unknown.push(v); inp.value=''; inp.focus(); renderAll();
+  });
+  w.querySelector('#qinput').addEventListener('keydown',function(e){ if(e.key==='Enter') w.querySelector('#qadd').click(); });
+  w.addEventListener('click',function(e){
+    var b=e.target.closest('button[data-act]'); if(!b) return;
+    var act=b.getAttribute('data-act'), i=+b.getAttribute('data-i'), kind=b.getAttribute('data-kind');
+    if(act==='ask'){ var item=data[kind].splice(i,1)[0]; data.asked.push(item); }
+    if(act==='done'){ data.asked.splice(i,1); addAnchor(1,'eine Unklarheit geklärt'); }
+    if(act==='del'){ data[kind].splice(i,1); }
+    renderAll();
+  });
+  renderAll();
+}
+
+/* --- Stufenleiter --- */
+function widgetLadder(w){
+  w.innerHTML='<h5>Die Stufenleiter</h5>'+
+    '<p style="font-size:.92rem;color:var(--ink-2);margin:0 0 10px">Nur zwei Stufen aufschreiben: die kleinste, die heute machbar ist – und die nächste. Nicht die letzte. Reihenfolge mit ↑ ↓ ändern.</p>'+
+    '<div class="wrow"><input class="winput" id="lin" placeholder="z. B. Prüfungsraum von aussen anschauen" maxlength="80"><button class="wbtn" id="ladd" type="button">Stufe setzen</button></div>'+
+    '<div class="ladder" id="ladder"></div>'+
+    '<div class="bar"><i id="lbar"></i></div>'+
+    '<p style="font-size:.88rem;color:var(--mute);margin:8px 0 0" id="lmsg"></p>';
+  var steps=store.get('ladder',[]);
+  var list=w.querySelector('#ladder');
+  function render(){
+    list.innerHTML='';
+    steps.forEach(function(s,i){
+      var d=document.createElement('div');
+      d.className='rung'+(s.done?' done':'');
+      d.innerHTML='<span class="rnum">'+(i+1)+'.</span><span class="rtxt">'+s.t+'</span>'+
+        '<button type="button" data-act="up" data-i="'+i+'" aria-label="hoch">↑</button>'+
+        '<button type="button" data-act="down" data-i="'+i+'" aria-label="runter">↓</button>'+
+        '<button type="button" data-act="done" data-i="'+i+'" aria-label="erledigt">'+(s.done?'↺':'✓')+'</button>'+
+        '<button type="button" data-act="del" data-i="'+i+'" aria-label="löschen">✕</button>';
+      list.appendChild(d);
+    });
+    var done=steps.filter(function(s){return s.done;}).length;
+    w.querySelector('#lbar').style.width=(steps.length?done/steps.length*100:0)+'%';
+    w.querySelector('#lmsg').textContent= steps.length? done+' von '+steps.length+' Stufen gemeistert.' : 'Noch keine Stufen. Die kleinste zuerst.';
+    store.set('ladder',steps);
+  }
+  function add(){
+    var inp=w.querySelector('#lin'), v=inp.value.trim(); if(!v) return;
+    steps.push({t:v,done:false}); inp.value=''; inp.focus(); render();
+  }
+  w.querySelector('#ladd').addEventListener('click',add);
+  w.querySelector('#lin').addEventListener('keydown',function(e){ if(e.key==='Enter') add(); });
+  list.addEventListener('click',function(e){
+    var b=e.target.closest('button[data-act]'); if(!b) return;
+    var act=b.getAttribute('data-act'), i=+b.getAttribute('data-i');
+    if(act==='up'&&i>0){ var t=steps[i-1]; steps[i-1]=steps[i]; steps[i]=t; }
+    if(act==='down'&&i<steps.length-1){ var t2=steps[i+1]; steps[i+1]=steps[i]; steps[i]=t2; }
+    if(act==='done'){ steps[i].done=!steps[i].done; if(steps[i].done) addAnchor(1,'eine Stufe gemeistert'); }
+    if(act==='del'){ steps.splice(i,1); }
+    render();
+  });
+  render();
+}
+
+/* --- Drehbuch --- */
+function widgetScript(w){
+  var preset=['Wann stehe ich auf?','Was esse ich am Morgen?','Was nehme ich mit? (Ausweis, Stift, Wasser, Kopfhörer)','Wann gehe ich los? (10 Min. Puffer)','Wie komme ich hin?','Wo warte ich vorher? (Rückzugsort finden)','Wen sprichst du an, wenn etwas schiefgeht?','Was mache ich danach? (Belohnung einplanen)'];
+  var items=store.get('script',preset.map(function(t){return {t:t,done:false};}));
+  w.innerHTML='<h5>Das Drehbuch für den grossen Tag</h5>'+
+    '<p style="font-size:.92rem;color:var(--ink-2);margin:0 0 10px">Fünf Mal lesen. Dann hat der Tag keine offenen Türen mehr – und dein Kopf muss nichts mehr entscheiden.</p>'+
+    '<div class="wrow"><input class="winput" id="sin" placeholder="Eigener Punkt …" maxlength="80"><button class="wbtn" id="sadd" type="button">Hinzufügen</button></div>'+
+    '<div id="slist" style="margin-top:12px"></div><div class="bar"><i id="sbar"></i></div>';
+  var list=w.querySelector('#slist');
+  function render(){
+    list.innerHTML='';
+    items.forEach(function(it,i){
+      var d=document.createElement('div');
+      d.className='chk'+(it.done?' done':'');
+      d.innerHTML='<input type="checkbox" id="sc'+i+'" '+(it.done?'checked':'')+'><label for="sc'+i+'">'+it.t+'</label>';
+      list.appendChild(d);
+    });
+    var done=items.filter(function(x){return x.done;}).length;
+    w.querySelector('#sbar').style.width=(items.length?done/items.length*100:0)+'%';
+    store.set('script',items);
+  }
+  function add(){ var inp=w.querySelector('#sin'), v=inp.value.trim(); if(!v) return; items.push({t:v,done:false}); inp.value=''; render(); }
+  w.querySelector('#sadd').addEventListener('click',add);
+  w.querySelector('#sin').addEventListener('keydown',function(e){ if(e.key==='Enter') add(); });
+  list.addEventListener('change',function(e){
+    var cb=e.target.closest('input[type=checkbox]'); if(!cb) return;
+    var i=+cb.id.slice(2); items[i].done=cb.checked; render();
+    if(cb.checked&&items.every(function(x){return x.done;})) addAnchor(1,'Drehbuch komplett');
+  });
+  render();
+}
+
+/* --- Satz-Karten --- */
+function widgetFlip(w){
+  var cards=[
+    ['«Ich brauche einen Moment, ich überlege.»','Darfst du sagen. Schweigen ist erlaubt – auch vor anderen.'],
+    ['«Können Sie die Frage bitte wiederholen?»','Darfst du sagen. So oft du willst.'],
+    ['«Darf ich das schriftlich nachreichen?»','Darfst du sagen. Schriftlich bist du stark.'],
+    ['«Ich kann das gut – ich brauche dafür etwas Zeit.»','Darfst du sagen. Zeit ist ein Werkzeug, keine Schwäche.'],
+    ['«Ich muss Ihnen etwas sagen, bevor wir beginnen …»','Darfst du sagen. Der wichtigste Satz für Bewerbungen.'],
+    ['«Ich arbeite leise und strukturiert. Können wir die Rollen so verteilen?»','Darfst du sagen. Klare Rollen sind dein Vorteil.']
+  ];
+  w.innerHTML='<h5>Sätze, die du sagen darfst</h5>'+
+    '<p style="font-size:.92rem;color:var(--ink-2);margin:0 0 12px">Antippen zum Umdrehen. Wichtig ist nicht die Perfektion – sondern dass die Sätze existieren, bevor die Situation da ist.</p>'+
+    '<div class="flipgrid"></div>';
+  var fg=w.querySelector('.flipgrid');
+  cards.forEach(function(c){
+    var d=document.createElement('button');
+    d.className='flip'; d.type='button'; d.setAttribute('aria-label','Karte umdrehen');
+    d.innerHTML='<div class="flip-inner"><div class="flip-face flip-front">'+c[0]+'</div><div class="flip-face flip-back">'+c[1]+'</div></div>';
+    d.addEventListener('click',function(){ d.classList.toggle('flipped'); });
+    fg.appendChild(d);
+  });
+}
+
+/* --- Zeichen zählen --- */
+function widgetSigns(w){
+  var signs=['Schlechter Schlaf','Mehr Rückzug als sonst','Alles ist zu laut','Kein Interesse am Lieblingsthema','Appetit weg oder nur noch Süßes','«Alles ist zu viel»-Gefühl'];
+  var state=store.get('signs',[]);
+  w.innerHTML='<h5>Die Zeichen zählen</h5>'+
+    '<p style="font-size:.92rem;color:var(--ink-2);margin:0 0 6px">Deine innere Anzeige kommt oft spät. Diese Zeichen von aussen kommen früh. Drei oder mehr heissen: Last senken.</p>'+
+    '<div id="sg"></div><div class="bar"><i id="sgbar"></i></div><p id="sgmsg" style="font-weight:600;margin:10px 0 0"></p>';
+  var box=w.querySelector('#sg');
+  function render(){
+    box.innerHTML='';
+    signs.forEach(function(s,i){
+      var d=document.createElement('div'); d.className='chk'+(state.indexOf(i)>-1?' done':'');
+      d.innerHTML='<input type="checkbox" id="sg'+i+'" '+(state.indexOf(i)>-1?'checked':'')+'><label for="sg'+i+'">'+s+'</label>';
+      box.appendChild(d);
+    });
+    var n=state.length;
+    w.querySelector('#sgbar').style.width=Math.min(100,n/3*100)+'%';
+    var msg=w.querySelector('#sgmsg');
+    if(n>=3){ msg.textContent=n+' Zeichen: Last senken. Jetzt, nicht nach der nächsten Prüfung.'; msg.style.color='var(--clay)'; }
+    else { msg.textContent=n+' von 3 Zeichen – im Moment trägt es. Weiter beobachten.'; msg.style.color='var(--pine)'; }
+    store.set('signs',state);
+  }
+  box.addEventListener('change',function(e){
+    var cb=e.target.closest('input[type=checkbox]'); if(!cb) return;
+    var i=+cb.id.slice(2);
+    if(cb.checked) state.push(i); else state.splice(state.indexOf(i),1);
+    render();
+  });
+  render();
+}
+
+/* --- Absage-Text --- */
+function widgetCancel(w){
+  w.innerHTML='<h5>Einmal absagen – als Vorrat</h5>'+
+    '<p style="font-size:.92rem;color:var(--ink-2);margin:0 0 10px">Absagen ist erlaubt. Speicher dir diesen Text, damit du ihn im Moment nur noch kopieren musst.</p>'+
+    '<div style="background:var(--sand);border-left:4px solid var(--brass);border-radius:0 12px 12px 0;padding:14px 16px;font-size:.98rem" id="cancelTxt">«Hallo — es geht mir heute nicht gut, ich muss leider absagen. Ich melde mich wieder. Danke für das Verständnis.»</div>'+
+    '<div class="wrow" style="margin-top:10px"><button class="wbtn" id="cancelCopy" type="button">Text kopieren</button></div>';
+  w.querySelector('#cancelCopy').addEventListener('click',function(){
+    var t=w.querySelector('#cancelTxt').textContent;
+    if(navigator.clipboard) navigator.clipboard.writeText(t).then(function(){ toast('Kopiert – bereit zum Einfügen.'); });
+    else toast('Markieren und kopieren mit Strg/Cmd+C.');
+  });
+}
+
+/* --- Reize kappen --- */
+function widgetSenses(w){
+  var items=['Kopfhörer auf (auch ohne Musik)','Kapuze oder Mütze','Sonnenbrille / Licht dimmen','Rücken zur Wand','Handgelenke unter kaltes Wasser','Handflächen-Druck, 3×10 Sekunden','Ein glattes Ding in der Hand','Blick auf einen festen Punkt'];
+  var state=store.get('senses',[]);
+  w.innerHTML='<div id="sx"></div><div class="bar"><i id="sxbar"></i></div>'+
+    '<p style="font-size:.88rem;color:var(--mute);margin:8px 0 0">Jeder abgehakte Reiz gibt Kapazität zurück. Du musst nicht alles – nimm, was geht.</p>';
+  var box=w.querySelector('#sx');
+  function render(){
+    box.innerHTML='';
+    items.forEach(function(s,i){
+      var d=document.createElement('div'); d.className='chk'+(state.indexOf(i)>-1?' done':'');
+      d.innerHTML='<input type="checkbox" id="sx'+i+'" '+(state.indexOf(i)>-1?'checked':'')+'><label for="sx'+i+'">'+s+'</label>';
+      box.appendChild(d);
+    });
+    w.querySelector('#sxbar').style.width=(state.length/items.length*100)+'%';
+    store.set('senses',state);
+  }
+  box.addEventListener('change',function(e){
+    var cb=e.target.closest('input[type=checkbox]'); if(!cb) return;
+    var i=+cb.id.slice(2);
+    if(cb.checked) state.push(i); else state.splice(state.indexOf(i),1);
+    render();
+  });
+  render();
+}
+
+/* --- Logbuch --- */
+function renderLogbook(){
+  var el=document.createElement('div');
+  el.className='room'; el.id='room-logbook'; el.setAttribute('role','dialog');
+  el.innerHTML='<div class="room-head"><span class="rh-num">LOGBUCH</span><h3>Energie & Anker</h3><button class="room-close" type="button" aria-label="Schliessen">✕</button></div>'+
+    '<div class="room-body">'+
+    '<div class="sofort-box"><span class="tag">Warum ein Logbuch?</span>Vier Wochen, jeden Abend drei Zeilen. Danach siehst du Muster: welche Termine teuer sind, welche Erholung wirklich hilft, wie viel Puffer ein Tag braucht. Das ist kein Tagebuch – es ist dein Bordbuch.</div>'+
+    '<div class="widget"><h5 id="logToday">Heute</h5><div class="logform">'+
+      '<div class="slider-row"><label style="font-size:.92rem">Wie erschöpft war der Tag? <span class="slider-val" id="eVal">5</span> / 10</label>'+
+      '<input type="range" id="eRange" min="0" max="10" value="5"></div>'+
+      '<input class="winput" id="eCost" placeholder="Was hat heute Energie gekostet? (1 Satz)" maxlength="90">'+
+      '<input class="winput" id="eGain" placeholder="Was hat getragen? (1 Satz)" maxlength="90">'+
+      '<div class="wrow"><button class="wbtn solid" id="eSave" type="button">Eintrag anlegen ⚓</button></div>'+
+    '</div></div>'+
+    '<div class="widget"><h5>Die letzten Einträge</h5><canvas id="spark"></canvas><ul class="logentries" id="eList"></ul></div>'+
+    '<div class="widget"><h5>Meine Frühwarnzeichen</h5><p style="font-size:.92rem;color:var(--ink-2);margin:0 0 10px">Definiere, von aussen sichtbare Signale. Dein persönlicher Warnkatalog ist wirksamer als jeder gute Vorsatz.</p><div class="wrow"><input class="winput" id="wIn" placeholder="z. B. Ich esse nur noch Müsli" maxlength="60"><button class="wbtn" id="wAdd" type="button">Merken</button></div><ul class="logentries" id="wList"></ul></div>'+
+    '</div>';
+  roomsWrap.appendChild(el);
+  var entries=store.get('log',[]);
+  var range=el.querySelector('#eRange'), eVal=el.querySelector('#eVal');
+  range.addEventListener('input',function(){ eVal.textContent=range.value; });
+  function fmtDate(ts){ var d=new Date(ts); return ('0'+d.getDate()).slice(-2)+'.'+('0'+(d.getMonth()+1)).slice(-2); }
+  function renderLog(){
+    var list=el.querySelector('#eList'); list.innerHTML='';
+    entries.slice(-7).reverse().forEach(function(e){
+      var li=document.createElement('li');
+      li.innerHTML='<span class="ld">'+fmtDate(e.t)+'</span><span style="flex:2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+(e.cost||'—')+'</span><span class="lbar"><i style="width:'+(e.v*10)+'%"></i></span><span class="lv">'+e.v+'</span>';
+      list.appendChild(li);
+    });
+    drawSpark();
+  }
+  function drawSpark(){
+    var cv=el.querySelector('#spark'), x=cv.getContext('2d');
+    var W=cv.width=cv.offsetWidth*devicePixelRatio, H=cv.height=90*devicePixelRatio;
+    x.clearRect(0,0,W,H);
+    var data=entries.slice(-14);
+    if(data.length<2){ x.fillStyle='#6A7A74'; x.font=(12*devicePixelRatio)+'px sans-serif'; x.fillText('Nach zwei Einträgen erscheint hier deine Kurve.',14*devicePixelRatio,50*devicePixelRatio); return; }
+    var pad=14*devicePixelRatio;
+    x.strokeStyle='#D8D5C6'; x.lineWidth=1;
+    for(var g=0;g<=10;g+=5){ var y=H-pad-(H-2*pad)*g/10; x.beginPath(); x.moveTo(pad,y); x.lineTo(W-pad,y); x.stroke(); }
+    x.strokeStyle='#2C4C41'; x.lineWidth=2.5*devicePixelRatio; x.lineJoin='round'; x.beginPath();
+    data.forEach(function(e,i){
+      var px=pad+(W-2*pad)*(data.length===1?0:i/(data.length-1));
+      var py=H-pad-(H-2*pad)*e.v/10;
+      i===0?x.moveTo(px,py):x.lineTo(px,py);
+    });
+    x.stroke();
+    data.forEach(function(e,i){
+      var px=pad+(W-2*pad)*(data.length===1?0:i/(data.length-1));
+      var py=H-pad-(H-2*pad)*e.v/10;
+      x.fillStyle='#B08F4C'; x.beginPath(); x.arc(px,py,3.5*devicePixelRatio,0,7); x.fill();
+    });
+  }
+  el.querySelector('#eSave').addEventListener('click',function(){
+    entries.push({t:Date.now(),v:+range.value,cost:el.querySelector('#eCost').value.trim(),gain:el.querySelector('#eGain').value.trim()});
+    store.set('log',entries);
+    el.querySelector('#eCost').value=''; el.querySelector('#eGain').value='';
+    renderLog(); addAnchor(1,'Logbuch-Eintrag');
+  });
+  var warn=store.get('warn',[]);
+  function renderWarn(){
+    var ul=el.querySelector('#wList'); ul.innerHTML='';
+    warn.forEach(function(t,i){
+      var li=document.createElement('li');
+      li.innerHTML='<span style="flex:1">'+t+'</span><button class="wbtn small" data-wd="'+i+'" type="button">✕</button>';
+      ul.appendChild(li);
+    });
+    store.set('warn',warn);
+  }
+  el.querySelector('#wAdd').addEventListener('click',function(){
+    var inp=el.querySelector('#wIn'), v=inp.value.trim(); if(!v) return;
+    warn.push(v); inp.value=''; renderWarn();
+  });
+  el.querySelector('#wList').addEventListener('click',function(e){
+    var b=e.target.closest('[data-wd]'); if(!b) return;
+    warn.splice(+b.getAttribute('data-wd'),1); renderWarn();
+  });
+  renderLog(); renderWarn();
+  applyName();
+}
+
+/* ============================================================
+   TASCHENKARTE
+   ============================================================ */
+var CARD_TEMPLATE='Ich habe eine Autismus-Diagnose.\nIm Moment kann ich nicht sprechen.\n\nDu darfst:\n– mich kurz und konkret ansprechen\n– mir Zeit geben, ohne etwas zu erwarten\n– Fragen stellen, die ich mit Ja oder Nein beantworten kann\n\nBitte nicht:\n– mich anfassen\n– laut werden oder mich bedrängen\n– mich ansehen, als wäre etwas kaputt\n\nWas hilft:\n– ein ruhiger Ort oder ein paar Minuten allein\n– meine Kopfhörer auflassen\n– 10 Minuten Zeit\n\nIch komme wieder.\nIch brauche nur eine Pause.';
+var cardText=document.getElementById('cardText');
+cardText.value=store.get('card','');
+document.getElementById('cardTpl').addEventListener('click',function(){
+  cardText.value=CARD_TEMPLATE;
+  cardText.focus();
+  toast('Vorlage eingefügt – mach sie zu deiner. Alles darin darf geändert werden.');
+});
+function printCard(){
+  store.set('card',cardText.value.trim());
+  var pc=document.getElementById('printcard');
+  pc.style.display='block';
+  pc.innerHTML='<h2 style="font-family:var(--serif);margin-top:0">Wenn ich nicht reden kann</h2><p>Bitte lies das hier. Es ist wichtig.</p><p style="border:1.5px solid #000;border-radius:10px;padding:16px;font-size:13pt;white-space:pre-wrap">'+(cardText.value.trim()||CARD_TEMPLATE)+'</p><p style="font-size:10pt;color:#444">Dein Hafen · Karte für den Notfall</p>';
+  window.print();
+  setTimeout(function(){ pc.style.display='none'; },500);
+}
+document.getElementById('cardSave').addEventListener('click',function(){
+  store.set('card',cardText.value.trim());
+  renderCardView();
+  toast('Karte gespeichert – sie bleibt auf diesem Gerät.');
+});
+document.getElementById('cardPrint').addEventListener('click',printCard);
+document.getElementById('cardPrint2').addEventListener('click',function(){ show('view-start'); setTimeout(printCard,300); });
+
+/* ============================================================
+   DATEN-SICHERUNG (Export / Import / Löschen)
+   ============================================================ */
+function collectData(){
+  var d={};
+  try{
+    for(var i=0;i<localStorage.length;i++){
+      var k=localStorage.key(i);
+      if(k&&k.indexOf('hafen:')===0&&k.charAt(6)!=='_'){ d[k.slice(6)]=store.get(k.slice(6),null); }
+    }
+  }catch(e){}
+  return d;
+}
+function refreshDataInfo(){
+  var el=document.getElementById('dataInfo'); if(!el) return;
+  var d=collectData(), nLog=(d.log||[]).length, nAnch=d.anchors||0, parts=[];
+  parts.push('Gespeichert: '+(d.name?('Name «'+d.name+'»'):'kein Name'));
+  parts.push(nAnch+' Anker');
+  parts.push(nLog+' Logbuch-Einträge');
+  if(d.card) parts.push('Notfall-Karte');
+  if(d.ladder&&d.ladder.length) parts.push('Stufenleiter ('+d.ladder.length+')');
+  if(d.questions&&(d.questions.unknown||[]).length+(d.questions.asked||[]).length) parts.push('Fragen');
+  if(d.zettel&&d.zettel.length) parts.push('Zettel ('+d.zettel.length+')');
+  el.textContent=parts.join(' · ');
+}
+
+/* ---------- Sicherungs-Erinnerung ----------
+   Browser können beim Schliessen keine eigene Frage stellen.
+   Darum: Die App merkt Änderungen und fragt beim nächsten Öffnen. */
+function dataHash(){
+  var s=JSON.stringify(collectData()), h=0;
+  for(var i=0;i<s.length;i++){ h=(h*31+s.charCodeAt(i))|0; }
+  return String(h);
+}
+function markBackupDone(){ try{ localStorage.setItem('hafen:_backupHash',dataHash()); }catch(e){} }
+function removeBackupReminder(){ var b=document.getElementById('backupReminder'); if(b) b.remove(); }
+function showBackupReminder(){
+  if(document.getElementById('backupReminder')) return;
+  var view=document.getElementById('view-start');
+  var d=document.createElement('div');
+  d.id='backupReminder';
+  d.style.cssText='margin:26px 0 0;padding:18px 20px;border:1.5px solid var(--brass);border-radius:14px;background:var(--sand)';
+  d.innerHTML='<b style="font-family:var(--serif);font-size:1.15rem;font-weight:400">Noch nicht gesichert.</b>'+
+    '<p style="margin:6px 0 12px;font-size:.95rem;color:var(--ink-2)">Seit deiner letzten Sicherung hat sich etwas geändert (Logbuch, Anker, Karte …). Ein Tipp – und du hast eine aktuelle Sicherungsdatei.</p>'+
+    '<div class="wrow"><button class="wbtn solid" id="remindSave" type="button">Jetzt Sicherungsdatei erstellen</button>'+
+    '<button class="wbtn" id="remindLater" type="button">Nicht jetzt</button></div>';
+  view.insertBefore(d,view.firstChild);
+  d.querySelector('#remindSave').addEventListener('click',function(){
+    document.getElementById('exportBtn').click();
+    removeBackupReminder();
+  });
+  d.querySelector('#remindLater').addEventListener('click',removeBackupReminder);
+}
+document.getElementById('exportBtn').addEventListener('click',function(){
+  var payload={app:'dein-hafen',version:1,exported:new Date().toISOString(),data:collectData()};
+  var blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='dein-hafen-sicherung-'+new Date().toISOString().slice(0,10)+'.json';
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },800);
+  markBackupDone();
+  toast('Sicherungsdatei wird heruntergeladen.');
+});
+document.getElementById('importBtn').addEventListener('click',function(){
+  document.getElementById('importFile').click();
+});
+document.getElementById('importFile').addEventListener('change',function(){
+  var f=this.files&&this.files[0]; if(!f) return;
+  var r=new FileReader();
+  r.onload=function(){
+    try{
+      var obj=JSON.parse(r.result);
+      var data=obj&&obj.data?obj.data:(obj&&obj.app==='dein-hafen'?obj.data:null);
+      if(!data||typeof data!=='object') throw new Error('Format');
+      Object.keys(data).forEach(function(k){ store.set(k,data[k]); });
+      try{ localStorage.setItem('hafen:_backupHash',dataHash()); }catch(e2){}
+      toast('Sicherung eingelesen – der Hafen wird neu geladen.');
+      setTimeout(function(){ location.reload(); },900);
+    }catch(e){ toast('Das hat nicht geklappt – ist es wirklich eine Hafen-Sicherungsdatei?'); }
+  };
+  r.readAsText(f);
+});
+document.getElementById('wipeBtn').addEventListener('click',function(){
+  if(!confirm('Wirklich alles löschen? Name, Anker, Logbuch, Karte – alles. Das kann nicht rückgängig gemacht werden (ausser du hast eine Sicherungsdatei).')) return;
+  try{
+    var keys=[];
+    for(var i=0;i<localStorage.length;i++){ var k=localStorage.key(i); if(k&&k.indexOf('hafen:')===0) keys.push(k); }
+    keys.forEach(function(k){ localStorage.removeItem(k); });
+  }catch(e){}
+  autoHandle=null;
+  idb.del('autoFile');
+  location.reload();
+});
+
+/* ============================================================
+   AUTOMATISCHE SICHERUNG (File System Access API, Chrome/Edge)
+   Die Datei wird einmalig gewählt, danach bei jeder Änderung
+   selbständig neu geschrieben. Fallback: manueller Export oben.
+   ============================================================ */
+var idb={
+  open:function(){ return new Promise(function(res,rej){
+    var r=indexedDB.open('hafen-db',1);
+    r.onupgradeneeded=function(){ r.result.createObjectStore('kv'); };
+    r.onsuccess=function(){ res(r.result); };
+    r.onerror=function(){ rej(r.error); };
+  }); },
+  get:function(k){ return idb.open().then(function(db){ return new Promise(function(res){
+    var t=db.transaction('kv').objectStore('kv').get(k);
+    t.onsuccess=function(){ res(t.result||null); }; t.onerror=function(){ res(null); };
+  }); }).catch(function(){ return null; }); },
+  set:function(k,v){ return idb.open().then(function(db){ return new Promise(function(res){
+    var t=db.transaction('kv','readwrite').objectStore('kv').put(v,k);
+    t.onsuccess=function(){ res(true); }; t.onerror=function(){ res(false); };
+  }); }).catch(function(){ return false; }); },
+  del:function(k){ return idb.open().then(function(db){ return new Promise(function(res){
+    var t=db.transaction('kv','readwrite').objectStore('kv').delete(k);
+    t.onsuccess=function(){ res(true); }; t.onerror=function(){ res(false); };
+  }); }).catch(function(){ return false; }); }
+};
+var autoHandle=null, autoTimer=null, autoBusy=false;
+function backupPayload(){
+  return JSON.stringify({app:'dein-hafen',version:1,exported:new Date().toISOString(),data:collectData()},null,2);
+}
+function updateAutoInfo(msg){
+  var el=document.getElementById('autoInfo'); if(el) el.textContent=msg;
+}
+async function writeAutoBackup(fromGesture){
+  if(!autoHandle||autoBusy) return false;
+  autoBusy=true;
+  try{
+    var p=await autoHandle.queryPermission({mode:'readwrite'});
+    if(p!=='granted'){
+      if(!fromGesture){ updateAutoInfo('Automatische Sicherung wartet – tippe hier, um sie zu erneuern.'); return false; }
+      p=await autoHandle.requestPermission({mode:'readwrite'});
+      if(p!=='granted'){ updateAutoInfo('Ohne Erlaubnis kann ich die Datei nicht beschreiben – tippe hier und erlaube es.'); return false; }
+    }
+    var w=await autoHandle.createWritable();
+    await w.write(backupPayload());
+    await w.close();
+    var t=new Date().toLocaleTimeString('de-CH',{hour:'2-digit',minute:'2-digit'});
+    updateAutoInfo('Automatisch gesichert um '+t+' → '+autoHandle.name);
+    markBackupDone();
+    return true;
+  }catch(e){
+    updateAutoInfo('Automatische Sicherung unterbrochen (Datei verschoben oder geschlossen?). Tippe hier, um neu zu verbinden.');
+    return false;
+  }finally{ autoBusy=false; }
+}
+function scheduleAutoSave(){
+  if(!autoHandle) return;
+  clearTimeout(autoTimer);
+  autoTimer=setTimeout(function(){ writeAutoBackup(false); },1200);
+}
+function refreshAutoUI(){
+  document.getElementById('autoOffBtn').hidden=!autoHandle;
+  if(!autoHandle) updateAutoInfo('Noch nicht eingerichtet.');
+}
+document.getElementById('autoBtn').addEventListener('click',async function(){
+  if(!window.showSaveFilePicker){
+    toast('Dieser Browser kann nicht automatisch in eine Datei schreiben. Nutze am besten Chrome oder Edge am PC – oder die manuelle Sicherung oben.');
+    return;
+  }
+  try{
+    var h=await showSaveFilePicker({
+      suggestedName:'dein-hafen-autosicherung.json',
+      types:[{description:'Hafen-Sicherung',accept:{'application/json':['.json']}}]
+    });
+    autoHandle=h;
+    await idb.set('autoFile',h);
+    refreshAutoUI();
+    await writeAutoBackup(true);
+    toast('Automatische Sicherung eingerichtet.');
+  }catch(e){
+    if(e&&e.name==='AbortError'){ /* abgebrochen – nichts tun */ }
+    else toast('Das hat nicht geklappt: '+(e&&e.message?e.message:'unbekannter Fehler'));
+  }
+});
+document.getElementById('autoOffBtn').addEventListener('click',async function(){
+  autoHandle=null;
+  await idb.del('autoFile');
+  refreshAutoUI();
+  updateAutoInfo('Aufgehoben – die Datei bleibt an ihrem Ort, wird aber nicht mehr beschrieben.');
+});
+document.getElementById('autoInfo').addEventListener('click',function(){ if(autoHandle) writeAutoBackup(true); });
+idb.get('autoFile').then(function(h){
+  if(h){ autoHandle=h; refreshAutoUI(); writeAutoBackup(false); }
+  else refreshAutoUI();
+});
+refreshDataInfo();
+
+/* ============================================================
+   START
+   ============================================================ */
+var h=location.hash.replace('#','');
+show(views.indexOf(h)>-1?h:'view-start',false);
+window.addEventListener('hashchange',function(){
+  var hh=location.hash.replace('#','');
+  if(views.indexOf(hh)>-1) show(hh,false);
+});
+/* Ungesicherte Änderungen? Beim nächsten Öffnen freundlich nachfragen. */
+try{
+  var hasData=Object.keys(collectData()).length>0;
+  var backupHash=localStorage.getItem('hafen:_backupHash');
+  if(hasData&&backupHash!==dataHash()) showBackupReminder();
+}catch(e3){}
+if(reduced) document.body.classList.add('calm');
+})();
+</script>
+</body>
+</html>
